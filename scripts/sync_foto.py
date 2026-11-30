@@ -20,6 +20,7 @@ OUT = Path(os.environ.get('OUT_DIR', 'foto'))
 MAX_SIDE = int(os.environ.get('MAX_SIDE', '1200'))     # lato massimo in pixel
 QUALITY = int(os.environ.get('WEBP_QUALITY', '80'))
 MANIFEST = OUT / 'manifest.json'
+SNAPSHOT = OUT / 'animali.json'   # copia dell'elenco esemplari: il sito la legge subito, poi la confronta con il foglio dal vivo
 FORCE = os.environ.get('FORCE', '0') == '1'   # 1 = riscarica e sostituisce tutte le foto, anche se l'ID su Drive non è cambiato
 
 
@@ -99,6 +100,14 @@ def main():
 
     if FORCE:
         print('Modalità "ricarica tutto": tutte le foto sono state riscaricate e sostituite.')
+    # Copia dell'elenco (stesso formato dell'app web). Si riscrive solo se cambia, per non creare salvataggi inutili.
+    snap = json.dumps({'ok': True, 'animali': data['animali']}, ensure_ascii=False, indent=1) + '\n'
+    if not SNAPSHOT.exists() or SNAPSHOT.read_text(encoding='utf-8') != snap:
+        SNAPSHOT.write_text(snap, encoding='utf-8')
+        print('Elenco esemplari aggiornato (foto/animali.json).')
+    else:
+        print('Elenco esemplari invariato.')
+
     print(f'Aggiunte/aggiornate: {len(added)} {added}')
     print(f'Già presenti: {kept}')
     print(f'Rimosse (esemplare non più in elenco): {len(removed)} {removed}')
