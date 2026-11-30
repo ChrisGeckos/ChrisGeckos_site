@@ -564,6 +564,7 @@ function getSelectedSpecies() {
 function toggleSpeciesChip(btn) {
     const container = document.getElementById('avail-species-chips');
     const all = container.querySelector('[data-species="all"]');
+    if (btn.classList.contains('single')) return;   // unica specie presente: resta sempre selezionata
     const wasActive = btn.classList.contains('active');
     container.querySelectorAll('.species-chip').forEach(c => c.classList.remove('active'));
     if (btn === all || wasActive) {
@@ -863,7 +864,9 @@ function renderAnimali() {
     if (loading) loading.classList.add('hidden');
 
     // Chip delle sole specie presenti, nell'ordine delle schede guida
-    const previous = getSelectedSpecies()[0] || null;
+    // La selezione obbligata (unica specie presente) non va mantenuta se compaiono altre specie
+    const wasForced = !!chips.querySelector('.species-chip.single');
+    const previous = wasForced ? null : (getSelectedSpecies()[0] || null);
     const present = [...new Set(animaliData.map(a => a.specie))];
     present.sort((x, y) => {
         const ix = SPECIES_ORDER.indexOf(x), iy = SPECIES_ORDER.indexOf(y);
@@ -884,6 +887,16 @@ function renderAnimali() {
     chips.querySelectorAll('.species-chip').forEach(c => c.classList.remove('active'));
     const keep = previous && present.includes(previous) ? chips.querySelector(`[data-species="${CSS.escape(previous)}"]`) : null;
     (keep || all).classList.add('active');
+
+    // Una sola specie presente: niente "Tutte le Specie", la specie è già selezionata e non si può deselezionare
+    const single = present.length === 1;
+    all.style.display = single ? 'none' : '';
+    if (single) {
+        chips.querySelectorAll('.species-chip').forEach(c => c.classList.remove('active'));
+        const only = chips.querySelector('.species-chip:not([data-species="all"])');
+        only.classList.add('active', 'single');
+        only.setAttribute('aria-pressed', 'true');
+    }
 
     grid.innerHTML = '';
     cardPhotoCount = 0;
