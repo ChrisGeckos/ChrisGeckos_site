@@ -20,6 +20,9 @@ OUT = Path(os.environ.get('OUT_DIR', 'foto'))
 MAX_SIDE = int(os.environ.get('MAX_SIDE', '1200'))     # lato massimo in pixel
 QUALITY = int(os.environ.get('WEBP_QUALITY', '80'))
 MANIFEST = OUT / 'manifest.json'
+API_TRIES = int(os.environ.get('API_TRIES', '3'))                   # tentativi verso l'app web del foglio
+API_READ_TIMEOUT = int(os.environ.get('API_READ_TIMEOUT', '240'))   # secondi di attesa per ogni risposta (lo script di Drive a volte è lento)
+RETRY_PAUSE = int(os.environ.get('RETRY_PAUSE', '20'))              # pausa tra un tentativo e il successivo (si allunga a ogni volta)
 SNAPSHOT = OUT / 'animali.json'   # copia dell'elenco esemplari: il sito la legge subito, poi la confronta con il foglio dal vivo
 FORCE = os.environ.get('FORCE', '0') == '1'   # 1 = riscarica e sostituisce tutte le foto, anche se l'ID su Drive non è cambiato
 
@@ -63,12 +66,31 @@ def to_webp(im, path):
     im.save(path, 'WEBP', quality=QUALITY, method=6)
 
 
+def fetch_api():
+    """Chiede l'elenco all'app web del foglio, riprovando se è lenta o non risponde."""
+    for n in range(1, API_TRIES + 1):
+        t0 = time.time()
+        try:
+            r = requests.get(API_URL, timeout=(15, API_READ_TIMEOUT), headers={'User-Agent': 'ChrisGeckos-sync/1.0'})
+            r.raise_for_status()
+            data = r.json()
+            if data.get('ok') and isinstance(data.get('animali'), list):
+                print(f'Elenco ricevuto al tentativo {n} in {time.time() - t0:.0f} s ({len(data["animali"])} esemplari).')
+                return data
+            err = 'risposta non valida: ' + str(data)[:200]
+        except Exception as e:
+            err = f'{type(e).__name__}: {str(e)[:200]}'
+        print(f'Tentativo {n}/{API_TRIES} non riuscito dopo {time.time() - t0:.0f} s: {err}')
+        if n < API_TRIES:
+            time.sleep(RETRY_PAUSE * n)
+    return None
+
+
 def main():
-    r = requests.get(API_URL, timeout=90)
-    r.raise_for_status()
-    data = r.json()
-    if not data.get('ok') or not isinstance(data.get('animali'), list):
-        print('Risposta non valida dall\'app web:', str(data)[:200]); return 1
+    data = fetch_api()
+    if data is None:
+        print('L\'app web del foglio non ha risposto: nessuna modifica fatta. Si riproverà alla prossima esecuzione.')
+        return 1
 
     OUT.mkdir(parents=True, exist_ok=True)
     manifest = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {}
