@@ -1,0 +1,1205 @@
+{
+ "ok": true,
+ "animali": [
+  {
+   "cod": "18",
+   "sesso": "",
+   "mf": "F",
+   "nascita": "09/04/2020",
+   "morph": "SOLAR RADAR poss. WeY",
+   "note": "",
+   "proven": "X",
+   "specie": "Eublepharis macularius",
+   "prezzo": "90",
+   "stato": "FALSE",
+   "foto": [
+    "1BjMNvp79OMR_Z0iFhCA0WJn_CihDEntj"
+   ]
+  },
+  {
+   "cod": "34",
+   "sesso": "",
+   "mf": "F",
+   "nascita": "2020",
+   "morph": "MANDARINE TANGERINE CROSS HET ECLIPSE PH TREMPER PH NDBE poss WeY",
+   "note": "",
+   "proven": "X",
+   "specie": "Eublepharis macularius",
+   "prezzo": "170",
+   "stato": "FALSE",
+   "foto": [
+    "1MHzEkdxXiQPRPgKgiCBLV9WvomBJ0MOp"
+   ]
+  },
+  {
+   "cod": "85",
+   "sesso": "",
+   "mf": "F",
+   "nascita": "2021",
+   "morph": "MACK SNOW MURPHY PATTERNLESS TREMPER PH ECLIPSE",
+   "note": "",
+   "proven": "X",
+   "specie": "Eublepharis macularius",
+   "prezzo": "130",
+   "stato": "FALSE",
+   "foto": [
+    "1x1zXR0Og3pgBwQiozJ90VOXvZqcqU-yH"
+   ]
+  },
+  {
+   "cod": "105",
+   "sesso": "",
+   "mf": "F",
+   "nascita": "18/10/2020",
+   "morph": "MURPHY PATTERNLESS",
+   "note": "",
+   "proven": "X",
+   "specie": "Eublepharis macularius",
+   "prezzo": "100",
+   "stato": "FALSE",
+   "foto": [
+    "1-osZ2w9iBHbxXLM6xRfBSNtXZxa0w59A"
+   ]
+  },
+  {
+   "cod": "177",
+   "sesso": "",
+   "mf": "F",
+   "nascita": "2022",
+   "morph": "GREEN PEPPER HET TREMPER",
+   "note": "",
+   "proven": "X",
+   "specie": "Eublepharis macularius",
+   "prezzo": "250",
+   "stato": "FALSE",
+   "foto": [
+    "1pcyd8q_wjEJwpmVXK6gB6OnnIJAwRcXB"
+   ]
+  },
+  {
+   "cod": "185",
+   "sesso": "",
+   "mf": "F",
+   "nascita": "2021",
+   "morph": "BLOOD JMG",
+   "note": "",
+   "proven": "X",
+   "specie": "Eublepharis macularius",
+   "prezzo": "180",
+   "stato": "TRUE",
+   "foto": [
+    "150U4iVkWlhwdgf4BNU425CtyufvX9zZv"
+   ]
+  },
+  {
+   "cod": "220",
+   "sesso": "",
+   "mf": "F",
+   "nascita": "2022",
+   "morph": "RED GREEN SHADOW PROJECT",
+   "note": "",
+   "proven": "X",
+   "specie": "Eublepharis macularius",
+   "prezzo": "110",
+   "stato": "FALSE",
+   "foto": [
+    "1qRC763euM3LFIg7kSPbf_epkU41BZyTJ"
+   ]
+  },
+  {
+   "cod": "230",
+   "sesso": "",
+   "mf": "F",
+   "nascita": "2022",
+   "morph": "RED STRIPE RAINWATER",
+   "note": "",
+   "proven": "X",
+   "specie": "Eublepharis macularius",
+   "prezzo": "200",
+   "stato": "FALSE",
+   "foto": [
+    "1PPtQGTg1qc2c3m8jz5TO2Xf4KE5-6VdZ"
+   ]
+  },
+  {
+   "cod": "266",
+   "sesso": "",
+   "mf": "F",
+   "nascita": "2021",
+   "morph": "STONEWASH",
+   "note": "",
+   "proven": "X",
+   "specie": "Eublepharis macularius",
+   "prezzo": "100",
+   "stato": "FALSE",
+   "foto": [
+    "1S81SNcapzyqxlTNflhrWqZeOZu3NWzl9"
+   ]
+  },
+  {
+   "cod": "283",
+   "sesso": "",
+   "mf": "M",
+   "nascita": "2024",
+   "morph": "GT",
+   "note": "",
+   "proven": "X",
+   "specie": "Eublepharis macularius",
+   "prezzo": "100",
+   "stato": "FALSE",
+   "foto": [
+    "1AIvRS2_de9JlvMEQ_P593jkxhhuciPcS"
+   ]
+  },
+  {
+   "cod": "300",
+   "sesso": "",
+   "mf": "F",
+   "nascita": "2025",
+   "morph": "BLACK NIGHT",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "700",
+   "stato": "FALSE",
+   "foto": [
+    "1K616enQXvwwMGxaL3Jx3QJxp67ASjzIn"
+   ]
+  },
+  {
+   "cod": "CM20",
+   "sesso": "",
+   "mf": "F",
+   "nascita": "2021",
+   "morph": "BOLD ECLIPSE",
+   "note": "",
+   "proven": "X",
+   "specie": "Eublepharis macularius",
+   "prezzo": "200",
+   "stato": "FALSE",
+   "foto": [
+    "1cYA1pGjv35Q6RtHPXiC4RGbBpsSeLww3"
+   ]
+  },
+  {
+   "cod": "CM21",
+   "sesso": "",
+   "mf": "F",
+   "nascita": "2021",
+   "morph": "BOLD ECLIPSE SNAKE EYES",
+   "note": "Coda rigenerata",
+   "proven": "X",
+   "specie": "Eublepharis macularius",
+   "prezzo": "180",
+   "stato": "FALSE",
+   "foto": [
+    "1lR3YnwL7DsBHOy3kzM-eruW-BQdp0lx0"
+   ]
+  },
+  {
+   "cod": "CM23",
+   "sesso": "",
+   "mf": "F",
+   "nascita": "2021",
+   "morph": "WeY BOLD",
+   "note": "Coda rigenerata",
+   "proven": "X",
+   "specie": "Eublepharis macularius",
+   "prezzo": "160",
+   "stato": "FALSE",
+   "foto": [
+    "1IXsNkzWQRoeCHXryhm-4GEWeXkMp1aYF"
+   ]
+  },
+  {
+   "cod": "CM29",
+   "sesso": "",
+   "mf": "F",
+   "nascita": "2022",
+   "morph": "SUNGLOW RAINWATER",
+   "note": "",
+   "proven": "X",
+   "specie": "Eublepharis macularius",
+   "prezzo": "90",
+   "stato": "FALSE",
+   "foto": [
+    "1rhnWyOM_lZg98yKasmGlUCiq_iOsdLyz"
+   ]
+  },
+  {
+   "cod": "CM37",
+   "sesso": "",
+   "mf": "F",
+   "nascita": "2022",
+   "morph": "ELECTRIC HISS LINE",
+   "note": "",
+   "proven": "X",
+   "specie": "Eublepharis macularius",
+   "prezzo": "140",
+   "stato": "FALSE",
+   "foto": [
+    "1hm9WQWF4AZYHnhdhvi6UI-4UGZs_F9Yn"
+   ]
+  },
+  {
+   "cod": "21CF84",
+   "sesso": "TSF",
+   "mf": "F",
+   "nascita": "30/08/2021",
+   "morph": "WeY MANDARINE TANGERINE CROSS HET ECLIPSE PH TREMPER",
+   "note": "",
+   "proven": "X",
+   "specie": "Eublepharis macularius",
+   "prezzo": "130",
+   "stato": "FALSE",
+   "foto": [
+    "1nIypSFPlV4Bg907tCo814OC-AKY5gpwv"
+   ]
+  },
+  {
+   "cod": "23CF5",
+   "sesso": "TSF",
+   "mf": "F",
+   "nascita": "26/06/2023",
+   "morph": "RED GREEN",
+   "note": "",
+   "proven": "X",
+   "specie": "Eublepharis macularius",
+   "prezzo": "180",
+   "stato": "FALSE",
+   "foto": [
+    "1dPxM7g9BDoXB1NhK_-X3L7TMf04dLJ6v"
+   ]
+  },
+  {
+   "cod": "23CF32",
+   "sesso": "TSF",
+   "mf": "M",
+   "nascita": "20/07/2023",
+   "morph": "WeY GEM SNOW BOLD",
+   "note": "",
+   "proven": "X",
+   "specie": "Eublepharis macularius",
+   "prezzo": "300",
+   "stato": "FALSE",
+   "foto": [
+    "1QEy_U1S9wj2HlR_rrRpDfNetLNwcrxSm"
+   ]
+  },
+  {
+   "cod": "23CF92",
+   "sesso": "TSF",
+   "mf": "F",
+   "nascita": "30/07/2023",
+   "morph": "BOLD",
+   "note": "",
+   "proven": "X",
+   "specie": "Eublepharis macularius",
+   "prezzo": "140",
+   "stato": "FALSE",
+   "foto": [
+    "17PkFv-Y7UlL5nShaqjGEM0sAV2D6C4YJ"
+   ]
+  },
+  {
+   "cod": "23CF116",
+   "sesso": "TSF",
+   "mf": "M",
+   "nascita": "05/08/2023",
+   "morph": "WeY TANGERINE RAINWATER 33% PH CYCLONE",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "120",
+   "stato": "FALSE",
+   "foto": [
+    "1_jqhJtgagREfeBZhzxsOiW0W4CQ3xEHS"
+   ]
+  },
+  {
+   "cod": "23CF183",
+   "sesso": "TSF",
+   "mf": "F",
+   "nascita": "22/08/2023",
+   "morph": "BLACK NIGHT HET ECLIPSE",
+   "note": "",
+   "proven": "X",
+   "specie": "Eublepharis macularius",
+   "prezzo": "300",
+   "stato": "FALSE",
+   "foto": [
+    "1m7s4CeDqBtKKSaKn1J23Ak0XyW8gIVRm"
+   ]
+  },
+  {
+   "cod": "23CF191",
+   "sesso": "TSF",
+   "mf": "F",
+   "nascita": "25/08/2023",
+   "morph": "SUNGLOW RAINWATER",
+   "note": "",
+   "proven": "X",
+   "specie": "Eublepharis macularius",
+   "prezzo": "70",
+   "stato": "FALSE",
+   "foto": [
+    "1G-ao4mcYgt0gf1ioOLLd1wofTkBPM033"
+   ]
+  },
+  {
+   "cod": "24CF33",
+   "sesso": "TSM",
+   "mf": "F",
+   "nascita": "10/08/2024",
+   "morph": "RED GREEN CROSS 33% PH TREMPER",
+   "note": "",
+   "proven": "X",
+   "specie": "Eublepharis macularius",
+   "prezzo": "130",
+   "stato": "FALSE",
+   "foto": [
+    "1_DJnf8pAJgbY0gqkzkFJI4C4K-zimp7e"
+   ]
+  },
+  {
+   "cod": "26CF15",
+   "sesso": "TSM",
+   "mf": "M",
+   "nascita": "11/06/2026",
+   "morph": "MELANISTIC MURPHY PATTERNLESS 33% PH ECLIPSE",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "120",
+   "stato": "FALSE",
+   "foto": [
+    "1KPykrvsHrnj0vAEmZJaVIC9CM_NWczku"
+   ]
+  },
+  {
+   "cod": "26CF16",
+   "sesso": "TSF",
+   "mf": "F",
+   "nascita": "12/06/2026",
+   "morph": "RED GREEN CROSS 33% PH RAPTOR",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "140",
+   "stato": "FALSE",
+   "foto": [
+    "1i6yCLIzizYJ6al5iaTZXG3-haBAXEiHY"
+   ]
+  },
+  {
+   "cod": "26CF21",
+   "sesso": "TSF",
+   "mf": "F",
+   "nascita": "14/06/2026",
+   "morph": "RED GREEN CROSS 33% PH RAPTOR",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "150",
+   "stato": "TRUE",
+   "foto": [
+    "1Q20gwb_8xrMgd04Sg9UY11-GPlcWY7bo"
+   ]
+  },
+  {
+   "cod": "26CF26",
+   "sesso": "TSM",
+   "mf": "M",
+   "nascita": "16/06/2026",
+   "morph": "RED GREEN CROSS 33% PH RAPTOR",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "110",
+   "stato": "FALSE",
+   "foto": [
+    "1rZL8gpLmu9GD9b4HtyZAErtAnuTBjvil"
+   ]
+  },
+  {
+   "cod": "26CF31",
+   "sesso": "TSM",
+   "mf": "M",
+   "nascita": "18/06/2026",
+   "morph": "WeY RADAR",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "100",
+   "stato": "FALSE",
+   "foto": [
+    "18Lf33BM8G34mLyWbgZhJC3AXYrEOtQDP"
+   ]
+  },
+  {
+   "cod": "26CF43",
+   "sesso": "TSM",
+   "mf": "M",
+   "nascita": "25/06/2026",
+   "morph": "TANGERINE TREMPER 50% PH ECLIPSE",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "60",
+   "stato": "FALSE",
+   "foto": [
+    "1vogMoV6y7fLqVpLre8zGlXBgCfqBrOc4"
+   ]
+  },
+  {
+   "cod": "26CF44",
+   "sesso": "TSM",
+   "mf": "M",
+   "nascita": "26/06/2026",
+   "morph": "TANGERINE TREMPER 50% PH ECLIPSE",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "70",
+   "stato": "FALSE",
+   "foto": [
+    "1KismZbxUHBZslBqyl5oZo0hr4LvQmYYT"
+   ]
+  },
+  {
+   "cod": "26CF46",
+   "sesso": "TSM",
+   "mf": "M",
+   "nascita": "27/06/2026",
+   "morph": "MACK SNOW MURPHY PATTERNLESS HET RAPTOR",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "90",
+   "stato": "FALSE",
+   "foto": [
+    "1qEjOrQaEAPcAn509aCyzFmQoK9z3D0j-"
+   ]
+  },
+  {
+   "cod": "26CF59",
+   "sesso": "TSM",
+   "mf": "F",
+   "nascita": "02/07/2026",
+   "morph": "BELL HET ECLIPSE",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "70",
+   "stato": "FALSE",
+   "foto": [
+    "1aFQwft7pATk-RGnjBHEPIzq4qfWIBH4A"
+   ]
+  },
+  {
+   "cod": "26CF65",
+   "sesso": "TSM",
+   "mf": "",
+   "nascita": "05/07/2026",
+   "morph": "REVERSE STRIPE TREMPER 50% HET ECLIPSE",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "70",
+   "stato": "FALSE",
+   "foto": [
+    "1B9sa7UpknZPZkSp6ahwKBJ3OsuUds3MX"
+   ]
+  },
+  {
+   "cod": "26CF67",
+   "sesso": "TSM",
+   "mf": "M",
+   "nascita": "07/07/2026",
+   "morph": "TANGERINE TREMPER (CANDY LINE)",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "130",
+   "stato": "FALSE",
+   "foto": [
+    "17LZ14adgdm3Vc-q_mhGMmLIGc6TGa0pY"
+   ]
+  },
+  {
+   "cod": "26CF68",
+   "sesso": "TSM",
+   "mf": "M",
+   "nascita": "07/07/2026",
+   "morph": "ELECTRIC HISS LINE",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "170",
+   "stato": "FALSE",
+   "foto": [
+    "1d5lXrR6bIT0VmJoMG1bqFQU8TJocp0sO"
+   ]
+  },
+  {
+   "cod": "26CF72",
+   "sesso": "TSM",
+   "mf": "M",
+   "nascita": "13/07/2026",
+   "morph": "WeY EMERINE 50% HET TREMPER 50% PH ECLIPSE",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "80",
+   "stato": "FALSE",
+   "foto": [
+    "1AOcvKI91FC08D7YgFuw1NGNZ0skQVhGM"
+   ]
+  },
+  {
+   "cod": "26CF78",
+   "sesso": "TSF",
+   "mf": "F",
+   "nascita": "18/07/2026",
+   "morph": "MACK SNOW ECLIPSE REVERSE STRIPE PH TREMPER MURPHY PATTERNLESS",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "90",
+   "stato": "FALSE",
+   "foto": [
+    "186S-O0MKA7JrIUKasGakkPZqgPj-E1XW"
+   ]
+  },
+  {
+   "cod": "26CF79",
+   "sesso": "TSM",
+   "mf": "M",
+   "nascita": "18/07/2026",
+   "morph": "RAINWATER 33% PH ECLIPSE",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "60",
+   "stato": "FALSE",
+   "foto": [
+    "1akHho_fa-jV8kU2PP-twQW2QDM3jEySc"
+   ]
+  },
+  {
+   "cod": "26CF80",
+   "sesso": "TSM",
+   "mf": "M",
+   "nascita": "18/07/2026",
+   "morph": "RAINWATER 33% PH ECLIPSE",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "60",
+   "stato": "FALSE",
+   "foto": [
+    "1oqnTK940UBHF-14qitaj9sMO08x7aG-_"
+   ]
+  },
+  {
+   "cod": "26CF81",
+   "sesso": "TSM",
+   "mf": "M",
+   "nascita": "18/07/2026",
+   "morph": "TANGERINE RAINWATER 33% PH ECLIPSE",
+   "note": "Coda",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "40",
+   "stato": "FALSE",
+   "foto": [
+    "1K-ZL3IMHgtOfVZeYPZJyr-nU8mweGubg"
+   ]
+  },
+  {
+   "cod": "26CF85",
+   "sesso": "TSF",
+   "mf": "F",
+   "nascita": "20/07/2026",
+   "morph": "WeY EMERINE 66% PH TREMPER 50% PH ECLIPSE",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "70",
+   "stato": "FALSE",
+   "foto": [
+    "1XZkuepnBdE-8b_3vKhTttWCFab89IeCz"
+   ]
+  },
+  {
+   "cod": "26CF88",
+   "sesso": "TSM",
+   "mf": "M",
+   "nascita": "22/07/2026",
+   "morph": "RAPTOR poss. WeY MACK SNOW",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "70",
+   "stato": "FALSE",
+   "foto": [
+    "1pMlalgeIe-PrZNazFO_G6LD_-OgJU0JS"
+   ]
+  },
+  {
+   "cod": "26CF96",
+   "sesso": "TSF",
+   "mf": "F",
+   "nascita": "26/07/2026",
+   "morph": "WeY EMERINE 33% PH RAPTOR",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "80",
+   "stato": "FALSE",
+   "foto": [
+    "1FNfld18SFKxI_OkK8ILB8y66VkNjgQMZ"
+   ]
+  },
+  {
+   "cod": "26CF104",
+   "sesso": "TSM",
+   "mf": "M",
+   "nascita": "30/07/2026",
+   "morph": "TANGERINE RADAR",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "100",
+   "stato": "FALSE",
+   "foto": [
+    "1v8xzXmTVECkJhKpwT5sq4lac66NQNp3I"
+   ]
+  },
+  {
+   "cod": "26CF108",
+   "sesso": "TSM",
+   "mf": "",
+   "nascita": "31/07/2026",
+   "morph": "BLACK NIGTH CARBON CROSS poss. MACK SNOW",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "250",
+   "stato": "FALSE",
+   "foto": [
+    "1YSI1sgWtk85K5q6cR2bXEnnN0XZMO6mX"
+   ]
+  },
+  {
+   "cod": "26CF117",
+   "sesso": "TSF",
+   "mf": "F",
+   "nascita": "03/08/2026",
+   "morph": "STONEWASH",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "100",
+   "stato": "FALSE",
+   "foto": [
+    "1KrAPo_tw3oxYP_mlOYQl7eVoWlQH9Tpu"
+   ]
+  },
+  {
+   "cod": "26CF122",
+   "sesso": "TSM",
+   "mf": "M",
+   "nascita": "06/08/2026",
+   "morph": "TANGERINE 33% PH RAPTOR",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "90",
+   "stato": "FALSE",
+   "foto": [
+    "1yab_ni7oHK3upB-iE0h5CfQeQG3mlvKC"
+   ]
+  },
+  {
+   "cod": "26CF123",
+   "sesso": "TSM",
+   "mf": "M",
+   "nascita": "06/08/2026",
+   "morph": "TANGERINE 33% PH RAPTOR",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "90",
+   "stato": "FALSE",
+   "foto": [
+    "1_mbBBX4hxDGfcBIH7qc9rrsQRAxdqh2J"
+   ]
+  },
+  {
+   "cod": "26CF136",
+   "sesso": "TSM",
+   "mf": "M",
+   "nascita": "14/08/2026",
+   "morph": "RED GREEN CROSS 33% PH RAPTOR",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "160",
+   "stato": "FALSE",
+   "foto": [
+    "1NWJWMl151R4w94I8Rz5vyKk0FxySC9WQ"
+   ]
+  },
+  {
+   "cod": "26CF138",
+   "sesso": "TSF",
+   "mf": "F",
+   "nascita": "15/08/2026",
+   "morph": "TREMPER HET ECLIPSE (RED DIAMOND LINE)",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "100",
+   "stato": "FALSE",
+   "foto": [
+    "1tfWTkZw0n0sGwP6Yu3zahOVKNv0d1qc3"
+   ]
+  },
+  {
+   "cod": "26CF142",
+   "sesso": "TSM",
+   "mf": "M",
+   "nascita": "16/08/2026",
+   "morph": "TANGERINE TREMPER HET ECLIPSE (RED DIAMOND LINE)",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "80",
+   "stato": "FALSE",
+   "foto": [
+    "19bm90SOc48lSPdfy79l-AY0UaUEnS8fk"
+   ]
+  },
+  {
+   "cod": "26CF145",
+   "sesso": "TSF",
+   "mf": "F",
+   "nascita": "18/08/2026",
+   "morph": "WeY EMERINE 66% PH TREMPER 50% PH ECLIPSE",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "100",
+   "stato": "FALSE",
+   "foto": [
+    "13W9bR9exiJMlpUhT2uui6SoE03rBdrTM"
+   ]
+  },
+  {
+   "cod": "26CF147",
+   "sesso": "TSF",
+   "mf": "F",
+   "nascita": "18/08/2026",
+   "morph": "EMERINE 66% PH TREMPER 50% PH ECLIPSE",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "90",
+   "stato": "FALSE",
+   "foto": [
+    "1o3FPbe0VqB_qhXS92P716SDu6d6klGB0"
+   ]
+  },
+  {
+   "cod": "26CF150",
+   "sesso": "TSM",
+   "mf": "",
+   "nascita": "19/08/2026",
+   "morph": "WeY MANDARINE TANGERINE CROSS 50% PH ECLIPSE 33% PH TREMPER",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "110",
+   "stato": "FALSE",
+   "foto": [
+    "1qkfBuj90cphL7g2JNbzNFL2CL9LKC3W3"
+   ]
+  },
+  {
+   "cod": "26CF165",
+   "sesso": "TSM",
+   "mf": "M",
+   "nascita": "25/08/2026",
+   "morph": "EMERINE HET TREMPER 33% PH ECLIPSE (GREEN PEPPER LINE)",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "120",
+   "stato": "FALSE",
+   "foto": [
+    "1u_1deu8RjQeGnb3mAabYTZ4aFHWciQdc"
+   ]
+  },
+  {
+   "cod": "26CF167",
+   "sesso": "TSF",
+   "mf": "",
+   "nascita": "26/08/2026",
+   "morph": "RED GREEN INFERNO CROSS LOW PH TREMPER",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "110",
+   "stato": "FALSE",
+   "foto": [
+    "1S7vIEI55gLn8nS86usWmpULaMcEKv2Pn"
+   ]
+  },
+  {
+   "cod": "26CF173",
+   "sesso": "TSF",
+   "mf": "",
+   "nascita": "29/08/2026",
+   "morph": "TANGERINE TREMPER 33% PH ECLIPSE (GREEN PEPPER LINE)",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "90",
+   "stato": "FALSE",
+   "foto": [
+    "1B2Ej2h7-vFQMmriT9XGvhMGK-G4_6MtE"
+   ]
+  },
+  {
+   "cod": "26CF176",
+   "sesso": "TSF",
+   "mf": "",
+   "nascita": "29/08/2026",
+   "morph": "BLACK NIGHT CROSS",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "500",
+   "stato": "FALSE",
+   "foto": [
+    "1fSDOn-A716jLtMmJfS4R75BdM61rqJXQ"
+   ]
+  },
+  {
+   "cod": "26CF177",
+   "sesso": "TSF",
+   "mf": "M",
+   "nascita": "29/08/2026",
+   "morph": "MURPY PATTERNNLESS TREMPER 50% PH ECLIPSE",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "70",
+   "stato": "FALSE",
+   "foto": [
+    "1RgfTnJT_lpAF0BxHsxXPtwsdESa3YQVz"
+   ]
+  },
+  {
+   "cod": "26CF178",
+   "sesso": "TSF",
+   "mf": "",
+   "nascita": "30/08/2026",
+   "morph": "MURPY PATTERNNLESS TREMPER 50% PH ECLIPSE",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "70",
+   "stato": "FALSE",
+   "foto": [
+    "1U9EupQkN1X9g7NUXZBRm0KSuGanaBXIF"
+   ]
+  },
+  {
+   "cod": "26CF179",
+   "sesso": "TSF",
+   "mf": "",
+   "nascita": "01/09/2026",
+   "morph": "TANGERINE TREMPER 66% PH ECLIPSE",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "70",
+   "stato": "FALSE",
+   "foto": [
+    "1NAuauizElPKJ_LHMSKZj3w-fZwBKoqxB"
+   ]
+  },
+  {
+   "cod": "26CF181",
+   "sesso": "TSF",
+   "mf": "",
+   "nascita": "02/09/2026",
+   "morph": "ELECTRIC HISS LINE",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "130",
+   "stato": "FALSE",
+   "foto": [
+    "1iFucfNEgLIGiTXbAKA3q3Wx_dlXHa04R"
+   ]
+  },
+  {
+   "cod": "26CF182",
+   "sesso": "TSF",
+   "mf": "",
+   "nascita": "02/09/2026",
+   "morph": "TANGERINE TREMPER 66% PH ECLIPSE",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "70",
+   "stato": "FALSE",
+   "foto": [
+    "1BCL4AZM9SybnDlVUouKqtDnawt4kzFqu"
+   ]
+  },
+  {
+   "cod": "26CF183",
+   "sesso": "TSF",
+   "mf": "",
+   "nascita": "02/09/2026",
+   "morph": "MURPHY PATTERNLESS ECLIPSE SNAKE EYES HET TREMPER",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "70",
+   "stato": "FALSE",
+   "foto": [
+    "1lfi9JfkxosWx-PxwkSzsrhS-OxXxhr2D"
+   ]
+  },
+  {
+   "cod": "26CF188",
+   "sesso": "TSF",
+   "mf": "",
+   "nascita": "07/09/2026",
+   "morph": "ELECTRIC HISS LINE",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "130",
+   "stato": "FALSE",
+   "foto": [
+    "1dDxgZJ7UFe5Giyv4Kl-jyUs4RcJ7akaO"
+   ]
+  },
+  {
+   "cod": "26CF189",
+   "sesso": "TSM",
+   "mf": "",
+   "nascita": "07/09/2026",
+   "morph": "ELECTRIC HISS LINE",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "130",
+   "stato": "FALSE",
+   "foto": [
+    "1I0C2L6zMnyiFHGs2S-tq1SsuZ4K3NTxl"
+   ]
+  },
+  {
+   "cod": "26CF193",
+   "sesso": "TSF",
+   "mf": "",
+   "nascita": "09/09/2026",
+   "morph": "TANGERINE TREMPER REVERSE STRIPE PH ECLIPSE",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "80",
+   "stato": "FALSE",
+   "foto": [
+    "1ljEVbLQCDrjRZeLlpAz8SC-hzKAmnkF7"
+   ]
+  },
+  {
+   "cod": "26GH3",
+   "sesso": "TSM",
+   "mf": "M",
+   "nascita": "15/04/2026",
+   "morph": "MURPHY PATTERNLES RAPTOR poss. WeY",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "70",
+   "stato": "FALSE",
+   "foto": [
+    "1Uj6wxD6bDCTfyrcAOSTG7BaIpPzvJAtK"
+   ]
+  },
+  {
+   "cod": "26GH5",
+   "sesso": "TSM",
+   "mf": "M",
+   "nascita": "16/04/2026",
+   "morph": "MURPHY PATTERNLESS TREMPER PH ECLIPSE",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "80",
+   "stato": "FALSE",
+   "foto": [
+    "1ERvUI9h2vbEVcmfW2ne-KmsuXQkHvOWm"
+   ]
+  },
+  {
+   "cod": "26GH6",
+   "sesso": "TSM",
+   "mf": "M",
+   "nascita": "16/04/2026",
+   "morph": "MURPHY PATTERNLES RAPTOR poss. WeY",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "80",
+   "stato": "FALSE",
+   "foto": [
+    "1nDxP9NA8sNvInrUC_wtONjg3cFFbooTh"
+   ]
+  },
+  {
+   "cod": "26GH8",
+   "sesso": "TSM",
+   "mf": "M",
+   "nascita": "17/04/2026",
+   "morph": "TANGERINE REVERSE STRIPE PH RAPTOR",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "100",
+   "stato": "FALSE",
+   "foto": [
+    "1eDvM-cmVWc9CW68n3EYxByErNXTPHKgK"
+   ]
+  },
+  {
+   "cod": "26GH29",
+   "sesso": "TSM",
+   "mf": "M",
+   "nascita": "24/04/2026",
+   "morph": "MANDARINE TANGERINE CROSS PH RAPTOR",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "100",
+   "stato": "FALSE",
+   "foto": [
+    "136F58p1fj4X_krSuJOd-Fa3kiN-ORyQp"
+   ]
+  },
+  {
+   "cod": "26GH35",
+   "sesso": "TSM",
+   "mf": "M",
+   "nascita": "26/04/2026",
+   "morph": "WeY TANGERINE PH RAPTOR",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "150",
+   "stato": "FALSE",
+   "foto": [
+    "1g5LVK9KKNwYnKD8bbrUJoXLToTdK2SLJ"
+   ]
+  },
+  {
+   "cod": "26GH37",
+   "sesso": "TSM",
+   "mf": "M",
+   "nascita": "27/04/2026",
+   "morph": "WeY SHTCTB PH RAPTOR",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "120",
+   "stato": "FALSE",
+   "foto": [
+    "16ZdaQiw9ue6pmbu-7pRNchNqgLYnjXhw"
+   ]
+  },
+  {
+   "cod": "26GH42",
+   "sesso": "TSM",
+   "mf": "M",
+   "nascita": "28/04/2026",
+   "morph": "WeY TANGERINE TREMPER PH RAPTOR",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "100",
+   "stato": "FALSE",
+   "foto": [
+    "11W1Gw2ms7Izx3LN02I9q2FyW4bFhe7ZQ"
+   ]
+  },
+  {
+   "cod": "26GH45",
+   "sesso": "TSM",
+   "mf": "M",
+   "nascita": "29/04/2026",
+   "morph": "SUNGLOW TREMPER PH ECLIPSE",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "90",
+   "stato": "FALSE",
+   "foto": [
+    "1c5Gzi5PZw-0VDFzBELOKeTIQLOuIMJ_z"
+   ]
+  },
+  {
+   "cod": "26GH55",
+   "sesso": "TSM",
+   "mf": "M",
+   "nascita": "03/05/2026",
+   "morph": "TANGERINE TREMPER PH ECLIPSE (RED DIAMOND LINE)",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "140",
+   "stato": "FALSE",
+   "foto": [
+    "1L-J2rKst93Bh3nlVS-hHTishtN0QQegO"
+   ]
+  },
+  {
+   "cod": "26GH56",
+   "sesso": "TSM",
+   "mf": "M",
+   "nascita": "03/05/2026",
+   "morph": "TANGERINE TREMPER PH ECLIPSE",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "150",
+   "stato": "FALSE",
+   "foto": [
+    "1mfV8i1NvRKE9MEdkquFxT3_KmHxmph-m"
+   ]
+  },
+  {
+   "cod": "26GH60",
+   "sesso": "TSM",
+   "mf": "M",
+   "nascita": "04/05/2026",
+   "morph": "SUNGLOW TREMPER PH ECLIPSE",
+   "note": "",
+   "proven": "",
+   "specie": "Eublepharis macularius",
+   "prezzo": "100",
+   "stato": "FALSE",
+   "foto": [
+    "1nmRBoI7S2wZF03KPNb5SeycKLGcMasaU"
+   ]
+  }
+ ]
+}
