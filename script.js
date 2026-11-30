@@ -893,51 +893,62 @@ function renderAnimali() {
     applyAvailFilters();
 }
 
-// L'ultimo elenco ricevuto dall'app web resta salvato nel browser: alla visita successiva schede e foto compaiono subito
-// (le foto iniziano a caricarsi senza attendere la risposta del foglio) e poi si aggiornano solo se qualcosa è cambiato.
-const ANIMALI_CACHE_KEY = 'cg_cache_animali';
-const ANIMALI_CACHE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
-function readAnimaliCache() {
-    try {
-        const c = JSON.parse(localStorage.getItem(ANIMALI_CACHE_KEY) || 'null');
-        return c && Array.isArray(c.animali) && Date.now() - c.ts < ANIMALI_CACHE_MAX_AGE_MS ? c.animali : null;
-    } catch (e) { return null; }
-}
-function writeAnimaliCache(raw) {
-    try { localStorage.setItem(ANIMALI_CACHE_KEY, JSON.stringify({ ts: Date.now(), animali: raw })); } catch (e) { /* ignora */ }
-}
+// Elenco esemplari: due fonti lette in parallelo.
+// 1) la copia salvata sul sito (foto/animali.json, aggiornata dalla sincronizzazione con Drive): arriva subito e permette
+//    di mostrare schede e foto senza attendere il foglio;
+// 2) l'elenco dal vivo dall'app web del foglio: se è diverso da quello già mostrato, le schede vengono ridisegnate.
+const ANIMALI_SNAPSHOT_URL = 'foto/animali.json';
+try { localStorage.removeItem('cg_cache_animali'); } catch (e) { /* vecchia memoria del browser, non più usata */ }
 
 async function loadAnimali() {
-    const cachedRaw = readAnimaliCache();
-    animaliData = cachedRaw ? cachedRaw.map(animalFromFields).filter(Boolean) : null;
-    renderAnimali();
-    let list = null;
-    if (ANIMALI_API_URL) {
+    animaliData = null;
+    renderAnimali();                       // scheletro di caricamento
+    let shownRaw = null;                   // elenco grezzo attualmente mostrato
+    let liveDone = false;
+    const show = raw => {
+        shownRaw = raw;
+        animaliData = raw.map(animalFromFields).filter(Boolean);
+        renderAnimali();
+    };
+
+    const snapshotTask = (async () => {
+        try {
+            const res = await fetchTimeout(ANIMALI_SNAPSHOT_URL, 6000);
+            const json = await res.json();
+            if (!json || !Array.isArray(json.animali)) throw new Error('Copia non valida');
+            if (!liveDone && shownRaw === null) show(json.animali);   // se il dato dal vivo è già arrivato, la copia non serve
+        } catch (err) { /* copia assente (prima sincronizzazione) o non leggibile: si aspetta il foglio */ }
+    })();
+
+    const liveTask = (async () => {
+        if (!ANIMALI_API_URL) return;
         try {
             const res = await fetchTimeout(ANIMALI_API_URL, ANIMALI_TIMEOUT_MS);
             const json = await res.json();
             if (!json || !json.ok || !Array.isArray(json.animali)) throw new Error('Risposta non valida');
-            writeAnimaliCache(json.animali);
-            // elenco identico a quello già mostrato: niente da ridisegnare (le foto restano dove sono)
-            if (cachedRaw && JSON.stringify(cachedRaw) === JSON.stringify(json.animali)) return;
-            list = json.animali.map(animalFromFields).filter(Boolean);
+            liveDone = true;
             if (json.senzaFoto && json.senzaFoto.length) console.info('Esemplari senza foto in cartella:', json.senzaFoto);
             if (json.fotoOrfane && json.fotoOrfane.length) console.info('Foto senza esemplare nel foglio:', json.fotoOrfane);
+            // identico a quanto già mostrato: niente da ridisegnare (le foto restano dove sono)
+            if (shownRaw === null || JSON.stringify(shownRaw) !== JSON.stringify(json.animali)) show(json.animali);
         } catch (err) {
-            console.warn('App web delle foto non raggiungibile, leggo solo il foglio:', err);
-            if (cachedRaw) return;   // si resta con l'ultimo elenco noto
+            console.warn('App web del foglio non raggiungibile:', err);
         }
-    }
-    if (!list) {
-        try {
-            const res = await fetchTimeout(ANIMALI_CSV_URL, ANIMALI_TIMEOUT_MS);
-            const txt = await res.text();
-            if (!txt || /<html/i.test(txt.slice(0, 200))) throw new Error('Risposta non valida');
-            list = parseAnimaliCsv(txt);
-        } catch (err) {
-            console.warn('Foglio esemplari non raggiungibile, uso la copia di riserva:', err);
-            list = parseAnimaliCsv(ANIMALI_FALLBACK_CSV);
-        }
+    })();
+
+    await Promise.all([snapshotTask, liveTask]);
+    if (shownRaw !== null) return;         // si resta con la copia, se il foglio non ha risposto
+
+    // Né la copia né l'app web: si legge il foglio direttamente (senza foto da Drive) o la copia di riserva incorporata
+    let list;
+    try {
+        const res = await fetchTimeout(ANIMALI_CSV_URL, ANIMALI_TIMEOUT_MS);
+        const txt = await res.text();
+        if (!txt || /<html/i.test(txt.slice(0, 200))) throw new Error('Risposta non valida');
+        list = parseAnimaliCsv(txt);
+    } catch (err) {
+        console.warn('Foglio esemplari non raggiungibile, uso la copia di riserva:', err);
+        list = parseAnimaliCsv(ANIMALI_FALLBACK_CSV);
     }
     animaliData = list;
     renderAnimali();
