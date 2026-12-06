@@ -1825,7 +1825,53 @@ document.addEventListener('click', e => {
 // Destinatario dei messaggi del modulo contatti (invio tramite FormSubmit.co)
 const CONTACT_EMAIL = 'chrisgeckostv@gmail.com';
 const CONTACT_ENDPOINT = 'https://formsubmit.co/ajax/' + CONTACT_EMAIL;
-let CONTACT_TIMEOUT_MS = 15000; // oltre questo tempo l'invio viene interrotto e il pulsante si sblocca
+let CONTACT_TIMEOUT_MS = 30000; // oltre questo tempo l'invio viene interrotto e il pulsante si sblocca
+
+// Indirizzo dell'app web Google che invia le mail (file mail-modulo-contatti.gs, vedi ISTRUZIONI-mail-modulo.md).
+// Se è vuoto il modulo continua a usare FormSubmit; se è compilato l'invio passa dall'app web, con nuovi tentativi
+// automatici in caso di lentezza e senza rischio di mail doppie (ogni invio ha un codice che il server riconosce).
+const CONTACT_API_URL = 'https://script.google.com/macros/u/2/s/AKfycbysWzW1glxziQwmLtbNkhw6d3K7vogsriVPbZWCZPDGo1Av92vT4zO_eIL4TzH5sGhz/exec';
+const CONTACT_TRIES = 3;
+
+function newMessageId() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
+}
+
+// Invio tramite l'app web Google. Ritorna se la mail è partita; lancia un errore se non è stato possibile dopo i tentativi.
+async function sendViaApi(payload, lang) {
+    const body = JSON.stringify({
+        id: newMessageId(),   // lo stesso codice a ogni tentativo: il server non invia due volte la stessa richiesta
+        subject: payload._subject,
+        replyTo: payload.email,
+        lang: lang,
+        fields: Object.keys(payload).filter(k => k.charAt(0) !== '_').map(k => [k, String(payload[k])]),
+        autoresponse: payload._autoresponse
+    });
+    let lastErr = null;
+    for (let n = 1; n <= CONTACT_TRIES; n++) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), CONTACT_TIMEOUT_MS);
+        try {
+            const res = await fetch(CONTACT_API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },   // evita la verifica preliminare del browser
+                body: body,
+                signal: controller.signal
+            });
+            const data = await res.json();
+            if (data && data.ok) return data;
+            lastErr = new Error((data && data.error) || 'Risposta non valida');
+        } catch (err) {
+            lastErr = err;
+        } finally {
+            clearTimeout(timer);
+        }
+        if (lastErr && (lastErr.message === 'validation' || lastErr.message === 'rate')) throw lastErr;   // inutile riprovare
+        if (n < CONTACT_TRIES) await new Promise(r => setTimeout(r, 1500 * n));
+    }
+    throw lastErr || new Error('Invio non riuscito');
+}
 
 function isVisible(id) {
     const el = document.getElementById(id);
@@ -1981,17 +2027,21 @@ async function inviaMessaggio(event) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), CONTACT_TIMEOUT_MS);
     try {
-        const res = await fetch(CONTACT_ENDPOINT, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify(payload),
-            signal: controller.signal
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || data.success === 'false' || data.success === false) {
-            const e = new Error(data.message || ('HTTP ' + res.status));
-            e.serverMessage = data.message || '';
-            throw e;
+        if (CONTACT_API_URL) {
+            await sendViaApi(payload, it ? 'it' : 'en');
+        } else {
+            const res = await fetch(CONTACT_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify(payload),
+                signal: controller.signal
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || data.success === 'false' || data.success === false) {
+                const e = new Error(data.message || ('HTTP ' + res.status));
+                e.serverMessage = data.message || '';
+                throw e;
+            }
         }
 
         showNotification(it ? 'Messaggio inviato con successo! Ti risponderemo al più presto.' : 'Message sent successfully! We will reply as soon as possible.');
@@ -2002,9 +2052,13 @@ async function inviaMessaggio(event) {
     } catch (err) {
         console.error('Invio messaggio fallito:', err);
         let msg;
-        if (err.name === 'AbortError') {
-            msg = it ? 'Il server non ha risposto in tempo. Riprova tra poco oppure scrivici a ' + CONTACT_EMAIL
-                     : 'The server did not respond in time. Please try again shortly or write to us at ' + CONTACT_EMAIL;
+        if (err.message === 'rate') {
+            msg = it ? 'Hai già inviato diverse richieste da poco. Attendi un po\' oppure scrivici a ' + CONTACT_EMAIL
+                     : 'You have sent several requests recently. Please wait a little or write to us at ' + CONTACT_EMAIL;
+        } else if (err.name === 'AbortError') {
+            // Il messaggio potrebbe essere comunque partito: meglio non rinviarlo subito, per evitare doppioni
+            msg = it ? 'Il server ha risposto con molta lentezza: il messaggio potrebbe essere già arrivato. Controlla se ricevi la mail di conferma prima di riprovare, oppure scrivici a ' + CONTACT_EMAIL
+                     : 'The server was very slow to respond: your message may have already been delivered. Check for the confirmation email before trying again, or write to us at ' + CONTACT_EMAIL;
         } else if (/activat/i.test(err.serverMessage || '')) {
             msg = it ? 'Servizio e-mail non ancora attivato: conferma il link di attivazione ricevuto da FormSubmit su ' + CONTACT_EMAIL + ', poi riprova.'
                      : 'Email service not activated yet: confirm the activation link sent by FormSubmit to ' + CONTACT_EMAIL + ', then try again.';
