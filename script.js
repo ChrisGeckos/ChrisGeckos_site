@@ -1830,7 +1830,7 @@ let CONTACT_TIMEOUT_MS = 30000; // oltre questo tempo l'invio viene interrotto e
 // Indirizzo dell'app web Google che invia le mail (file mail-modulo-contatti.gs, vedi ISTRUZIONI-mail-modulo.md).
 // Se è vuoto il modulo continua a usare FormSubmit; se è compilato l'invio passa dall'app web, con nuovi tentativi
 // automatici in caso di lentezza e senza rischio di mail doppie (ogni invio ha un codice che il server riconosce).
-const CONTACT_API_URL = 'https://script.google.com/macros/u/2/s/AKfycbysWzW1glxziQwmLtbNkhw6d3K7vogsriVPbZWCZPDGo1Av92vT4zO_eIL4TzH5sGhz/exec';
+const CONTACT_API_URL = 'https://script.google.com/macros/s/AKfycbysWzW1glxziQwmLtbNkhw6d3K7vogsriVPbZWCZPDGo1Av92vT4zO_eIL4TzH5sGhz/exec';
 const CONTACT_TRIES = 3;
 
 function newMessageId() {
