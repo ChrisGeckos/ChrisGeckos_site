@@ -1846,7 +1846,8 @@ async function sendViaApi(payload, lang) {
         replyTo: payload.email,
         lang: lang,
         fields: Object.keys(payload).filter(k => k.charAt(0) !== '_').map(k => [k, String(payload[k])]),
-        autoresponse: payload._autoresponse
+        autoresponse: payload._autoresponse,
+        confirm: payload._confirm
     });
     let lastErr = null;
     for (let n = 1; n <= CONTACT_TRIES; n++) {
@@ -1906,52 +1907,67 @@ function buildSpecimenRows(codice) {
 }
 
 // Testo della e-mail di conferma inviata automaticamente al cliente (FormSubmit: campo _autoresponse)
-function buildAutoresponse(d, it) {
+// Testo della mail di conferma al cliente, in parti separate: il testo semplice si ricava da qui e lo script Google
+// (mail-modulo-contatti.gs) le usa per comporre la versione grafica.
+function buildAutoresponseParts(d, it) {
     const nome = d.nome ? ' ' + d.nome : '';
-    const righe = [];
-    const add = (label, value) => { if (value) righe.push(`- ${label}: ${value}`); };
+    const rows = [];
+    const add = (label, value) => { if (value) rows.push([label, value]); };
     const isPren = d.oggetto === 'Prenotazione';
 
     if (it) {
-        righe.push(`Ciao${nome},`);
-        righe.push('');
-        righe.push('grazie per averci contattato! Abbiamo ricevuto il tuo messaggio e ti risponderemo il prima possibile.');
-        if (isPren) righe.push("Questa e-mail conferma la ricezione della tua richiesta di prenotazione: non è ancora una conferma definitiva. Ti contatteremo per confermare i dettagli e la modalità di ritiro.");
-        righe.push('');
-        righe.push('Riepilogo della tua richiesta:');
         add('Oggetto', d.oggetto);
         add('Esemplare', d.codice);
         add('Modalità di ritiro', d.ritiro);
         add('Fiera', d.fiera);
         add('Provincia', d.provincia);
         add('Messaggio', d.messaggio);
-        righe.push('');
-        righe.push(`Se non vedi la nostra risposta entro qualche giorno, controlla la cartella spam oppure scrivici a ${CONTACT_EMAIL}.`);
-        righe.push('');
-        righe.push('A presto,');
-        righe.push('ChrisGeckos');
-    } else {
-        const EN = { 'Informazioni': 'Information', 'Prenotazione': 'Booking', 'In allevamento': 'Pickup at the breeder', 'In fiera': 'Pickup at a show', 'Trasporto': 'Transport' };
-        d = Object.assign({}, d, { oggetto: EN[d.oggetto] || d.oggetto, ritiro: EN[d.ritiro] || d.ritiro });
-        righe.push(`Hello${nome},`);
-        righe.push('');
-        righe.push('thank you for contacting us! We have received your message and will reply as soon as possible.');
-        if (isPren) righe.push('This email confirms we received your booking request: it is not a final confirmation yet. We will contact you to confirm the details and the pickup method.');
-        righe.push('');
-        righe.push('Summary of your request:');
-        add('Subject', d.oggetto);
-        add('Specimen', d.codice);
-        add('Pickup method', d.ritiro);
-        add('Show', d.fiera);
-        add('Province', d.provincia);
-        add('Message', d.messaggio);
-        righe.push('');
-        righe.push(`If you do not see our reply within a few days, please check your spam folder or write to us at ${CONTACT_EMAIL}.`);
-        righe.push('');
-        righe.push('See you soon,');
-        righe.push('ChrisGeckos');
+        return {
+            lang: 'it',
+            title: 'Abbiamo ricevuto la tua richiesta',
+            greeting: `Ciao${nome},`,
+            paragraphs: ['grazie per averci contattato! Abbiamo ricevuto il tuo messaggio e ti risponderemo il prima possibile.'],
+            notice: isPren ? 'Questa e-mail conferma la ricezione della tua richiesta di prenotazione: non è ancora una conferma definitiva. Ti contatteremo per confermare i dettagli e la modalità di ritiro.' : '',
+            summaryTitle: 'Riepilogo della tua richiesta',
+            rows: rows,
+            spamNote: `Se non vedi la nostra risposta entro qualche giorno, controlla la cartella spam oppure scrivici a ${CONTACT_EMAIL}.`,
+            signoff: ['A presto,', 'ChrisGeckos']
+        };
     }
+    const EN = { 'Informazioni': 'Information', 'Prenotazione': 'Booking', 'In allevamento': 'Pickup at the breeder', 'In fiera': 'Pickup at a show', 'Trasporto': 'Transport' };
+    d = Object.assign({}, d, { oggetto: EN[d.oggetto] || d.oggetto, ritiro: EN[d.ritiro] || d.ritiro });
+    add('Subject', d.oggetto);
+    add('Specimen', d.codice);
+    add('Pickup method', d.ritiro);
+    add('Show', d.fiera);
+    add('Province', d.provincia);
+    add('Message', d.messaggio);
+    return {
+        lang: 'en',
+        title: 'We received your request',
+        greeting: `Hello${nome},`,
+        paragraphs: ['thank you for contacting us! We have received your message and will reply as soon as possible.'],
+        notice: isPren ? 'This email confirms we received your booking request: it is not a final confirmation yet. We will contact you to confirm the details and the pickup method.' : '',
+        summaryTitle: 'Summary of your request',
+        rows: rows,
+        spamNote: `If you do not see our reply within a few days, please check your spam folder or write to us at ${CONTACT_EMAIL}.`,
+        signoff: ['See you soon,', 'ChrisGeckos']
+    };
+}
+
+function autoresponseToText(p) {
+    const righe = [p.greeting, ''];
+    p.paragraphs.forEach(t => righe.push(t));
+    if (p.notice) righe.push(p.notice);
+    righe.push('', p.summaryTitle + ':');
+    p.rows.forEach(r => righe.push(`- ${r[0]}: ${r[1]}`));
+    righe.push('', p.spamNote, '');
+    p.signoff.forEach(t => righe.push(t));
     return righe.join('\n');
+}
+
+function buildAutoresponse(d, it) {
+    return autoresponseToText(buildAutoresponseParts(d, it));
 }
 
 async function inviaMessaggio(event) {
@@ -2011,7 +2027,7 @@ async function inviaMessaggio(event) {
     payload['Lingua del sito'] = it ? 'Italiano' : 'English';
 
     // E-mail di conferma automatica al cliente
-    payload['_autoresponse'] = buildAutoresponse({
+    const confirmParts = buildAutoresponseParts({
         nome, oggetto,
         codice: payload['Codice esemplare'],
         ritiro: payload['Modalità di ritiro'],
@@ -2019,6 +2035,8 @@ async function inviaMessaggio(event) {
         provincia: payload['Provincia'],
         messaggio: payload['Messaggio']
     }, it);
+    payload['_autoresponse'] = autoresponseToText(confirmParts);
+    payload['_confirm'] = confirmParts;   // versione strutturata, per la mail grafica dell'app web Google
 
     const originalHtml = btn.innerHTML;
     btn.disabled = true;
@@ -2030,10 +2048,12 @@ async function inviaMessaggio(event) {
         if (CONTACT_API_URL) {
             await sendViaApi(payload, it ? 'it' : 'en');
         } else {
+            const fsPayload = Object.assign({}, payload);
+            delete fsPayload._confirm;   // FormSubmit non lo usa
             const res = await fetch(CONTACT_ENDPOINT, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                body: JSON.stringify(payload),
+                body: JSON.stringify(fsPayload),
                 signal: controller.signal
             });
             const data = await res.json().catch(() => ({}));
