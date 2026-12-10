@@ -1368,8 +1368,8 @@ function renderFiere() {
         }
         lastYear = yr;
         const card = document.createElement('div');
-        // Il bordo sinistro segue lo stato: verde = presenti, arancione = da confermare, rosso = non presenti (scheda attenuata)
-        const stateClass = f.stato === 'si' ? 'border-l-brandGreen' : (f.stato === 'no' ? 'border-l-red-500 opacity-75' : 'border-l-orange-500');
+        // Il bordo sinistro segue lo stato: verde = presenti, giallo = da confermare, rosso = non presenti (scheda attenuata)
+        const stateClass = f.stato === 'si' ? 'border-l-brandGreen' : (f.stato === 'no' ? 'border-l-red-500 opacity-75' : 'border-l-brandYellow');
         card.className = 'glass-card p-4 sm:p-6 rounded-2xl border-l-8 flex flex-col sm:flex-row items-stretch ' + stateClass;
 
         // Colonna sinistra: locandina centrata (si ingrandisce al clic) e, sotto, pulsante verso la pagina della fiera
