@@ -77,21 +77,6 @@
    ]
   },
   {
-   "cod": "185",
-   "sesso": "",
-   "mf": "F",
-   "nascita": "2021",
-   "morph": "BLOOD JMG",
-   "note": "",
-   "proven": "X",
-   "specie": "Eublepharis macularius",
-   "prezzo": "180",
-   "stato": "TRUE",
-   "foto": [
-    "150U4iVkWlhwdgf4BNU425CtyufvX9zZv"
-   ]
-  },
-  {
    "cod": "220",
    "sesso": "",
    "mf": "F",
@@ -866,7 +851,7 @@
    "proven": "",
    "specie": "Eublepharis macularius",
    "prezzo": "90",
-   "stato": "FALSE",
+   "stato": "TRUE",
    "foto": [
     "1B2Ej2h7-vFQMmriT9XGvhMGK-G4_6MtE"
    ]
