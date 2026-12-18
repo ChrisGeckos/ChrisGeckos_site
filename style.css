@@ -120,3 +120,14 @@
 /* Unica specie presente: chip non cliccabile */
 .species-chip.single { cursor: default; }
 .species-chip.single:hover { border-color: #22c55e; }
+
+/* Condivisione esemplare */
+.avail-action { position: relative; gap: .5rem; }
+.share-btn { display: inline-flex; align-items: center; gap: .4rem; border: 1px solid rgba(34,197,94,.5); color: #22c55e; font-weight: 800; font-size: .75rem; padding: .5rem .9rem; border-radius: .5rem; background: transparent; cursor: pointer; transition: all .15s ease; }
+.share-btn:hover { background: rgba(34,197,94,.12); border-color: #22c55e; }
+.share-btn:disabled { opacity: .5; cursor: wait; }
+.share-menu { position: absolute; right: 1.5rem; bottom: 4rem; z-index: 30; min-width: 12rem; background: #0b1f12; border: 1px solid rgba(34,197,94,.35); border-radius: .75rem; box-shadow: 0 12px 30px rgba(0,0,0,.5); padding: .35rem; display: flex; flex-direction: column; }
+.share-menu a, .share-menu button { display: flex; align-items: center; gap: .6rem; padding: .55rem .75rem; border-radius: .5rem; color: #e5e7eb; font-size: .85rem; font-weight: 600; text-align: left; background: transparent; border: 0; cursor: pointer; }
+.share-menu a:hover, .share-menu button:hover { background: rgba(255,255,255,.08); }
+.share-menu i { width: 1.1rem; text-align: center; }
+.avail-card.shared-focus { border-color: #facc15 !important; box-shadow: 0 0 0 3px rgba(250,204,21,.55), 0 0 30px rgba(250,204,21,.25); transition: box-shadow .4s ease, border-color .4s ease; }

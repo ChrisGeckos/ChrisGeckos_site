@@ -160,6 +160,11 @@ const translations = {
         "btn-req-info": "Richiedi Informazioni",
         "btn-waitlist": "Info o Lista d'Attesa",
         "btn-book-request": "Richiedi prenotazione",
+        "btn-share": "Condividi",
+        "share-copy": "Copia link",
+        "share-copied": "Link copiato!",
+        "share-price": "Prezzo",
+        "share-born": "Nato/a",
         "no-avail-msg": "Nessun esemplare trovato con i filtri selezionati.",
         "shows-title": "PROGRAMMA FIERE",
         "shows-subtitle": "Qui sotto sono riportati gli eventi ai quali saremo presenti, venite a trovarci!",
@@ -360,6 +365,11 @@ const translations = {
         "btn-req-info": "Request Information",
         "btn-waitlist": "Info or Waiting List",
         "btn-book-request": "Request booking",
+        "btn-share": "Share",
+        "share-copy": "Copy link",
+        "share-copied": "Link copied!",
+        "share-price": "Price",
+        "share-born": "Born",
         "no-avail-msg": "No specimens found with the selected filters.",
         "shows-title": "SHOW SCHEDULE",
         "shows-subtitle": "Below are the events where we will be present, come visit us!",
@@ -752,6 +762,7 @@ function buildAnimalCard(a) {
     card.setAttribute('data-year', a.nascita ? a.nascita.date.getFullYear() : '');
     card.setAttribute('data-price', a.prezzo !== null ? a.prezzo : '');
     card.setAttribute('data-search', `${a.cod} ${a.morph} ${a.note}`.toLowerCase());
+    card.id = animalAnchor(a.cod);
 
     const booked = a.stato !== 'Disponibile';
     const statusBadge = booked
@@ -849,10 +860,117 @@ function buildAnimalCard(a) {
         b.className = 'inline-block text-center bg-brandYellow hover:bg-yellow-500 text-black font-extrabold text-xs px-4 py-2 rounded-lg transition-all';
         b.innerHTML = `<span data-i18n="btn-book-request">${esc(t('btn-book-request'))}</span>`;
         b.addEventListener('click', () => richiediInfo(a.cod));
+        // Pulsante di condivisione (solo telefoni e tablet): foto + dati dell'esemplare + link diretto alla scheda
+        if (canShareFromPhone()) {
+        const sh = document.createElement('button');
+        sh.type = 'button';
+        sh.className = 'share-btn';
+        sh.innerHTML = `<i class="fa-solid fa-share-nodes"></i> <span data-i18n="btn-share">${esc(t('btn-share'))}</span>`;
+        sh.addEventListener('click', e => { e.stopPropagation(); shareAnimal(a, card, sh); });
+        act.appendChild(sh);
+        }
         act.appendChild(b);
     }
     observeReveal(card);
     return card;
+}
+
+// ===== Condivisione di un esemplare =====
+// Ogni scheda ha un indirizzo diretto (disponibilita.html#esemplare-CODICE).
+// Il pulsante compare solo dove c'è il menu di condivisione del sistema e lo schermo è touch (telefoni, tablet)
+function canShareFromPhone() {
+    return !!navigator.share && window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+}
+function animalAnchor(cod) { return 'esemplare-' + photoFileName(cod, 0).replace(/\.webp$/, ''); }
+function animalShareUrl(cod) { return location.origin + location.pathname.replace(/[^/]*$/, '') + 'disponibilita.html#' + animalAnchor(cod); }
+
+function animalShareText(a, card) {
+    const t = k => translations[currentLang][k];
+    const sym = a.sex === 'Maschio' ? ' ♂' : a.sex === 'Femmina' ? ' ♀' : '';
+    const born = card.querySelector('.born-date');
+    const lines = ['🦎 ' + a.specie];
+    if (a.morph) lines.push('Morph: ' + a.morph);
+    lines.push(t('sex-label').replace(/:\s*$/, '') + ': ' + t(sexI18nKey(a.sex)) + sym);
+    if (born && born.textContent.trim()) lines.push(t('share-born') + ': ' + born.textContent.trim());
+    if (a.prezzo !== null) lines.push(t('share-price') + ': €' + (a.prezzo % 1 ? a.prezzo.toFixed(2) : a.prezzo));
+    lines.push(t('code-label').replace(/:\s*$/, '') + ': ' + a.cod);
+    return lines.join('\n');
+}
+
+// Foto dell'esemplare in JPEG (le app di messaggistica accettano il JPEG meglio del WebP). null se non disponibile.
+async function animalShareImage(a) {
+    if (!a.foto.length) return null;
+    try {
+        const res = await fetchTimeout(LOCAL_PHOTO_DIR + encodeURIComponent(photoFileName(a.cod, 0)), 8000);
+        if (!res.ok) return null;
+        const bmp = await createImageBitmap(await res.blob());
+        const c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.88));
+        return blob ? new File([blob], photoFileName(a.cod, 0).replace(/\.webp$/, '.jpg'), { type: 'image/jpeg' }) : null;
+    } catch (e) { return null; }
+}
+
+async function shareAnimal(a, card, btn) {
+    const url = animalShareUrl(a.cod);
+    const text = animalShareText(a, card);
+    const title = 'ChrisGeckos - ' + a.cod;
+    if (navigator.share) {
+        btn.disabled = true;
+        try {
+            const file = await animalShareImage(a);
+            const withFile = { title, text: text + '\n\n' + url, files: file ? [file] : [] };
+            if (file && navigator.canShare && navigator.canShare(withFile)) await navigator.share(withFile);
+            else await navigator.share({ title, text, url });
+        } catch (e) {
+            if (e && e.name !== 'AbortError') openShareMenu(btn, text, url);
+        } finally { btn.disabled = false; }
+        return;
+    }
+    openShareMenu(btn, text, url);   // computer senza condivisione di sistema
+}
+
+function openShareMenu(btn, text, url) {
+    const t = k => translations[currentLang][k];
+    document.querySelectorAll('.share-menu').forEach(m => m.remove());
+    const full = text + '\n\n' + url;
+    const m = document.createElement('div');
+    m.className = 'share-menu';
+    m.innerHTML = `
+        <a href="https://wa.me/?text=${encodeURIComponent(full)}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color:#25D366"></i> WhatsApp</a>
+        <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener"><i class="fa-brands fa-facebook" style="color:#1877F2"></i> Facebook</a>
+        <a href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}" target="_blank" rel="noopener"><i class="fa-brands fa-telegram" style="color:#29A9EB"></i> Telegram</a>
+        <a href="mailto:?subject=${encodeURIComponent('ChrisGeckos')}&body=${encodeURIComponent(full)}"><i class="fa-solid fa-envelope" style="color:#facc15"></i> E-mail</a>
+        <button type="button"><i class="fa-solid fa-link" style="color:#22c55e"></i> ${esc(t('share-copy'))}</button>`;
+    m.querySelector('button').addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(full); } catch (e) {
+            const ta = document.createElement('textarea'); ta.value = full; document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); } catch (e2) {} ta.remove();
+        }
+        m.remove();
+        showNotification(t('share-copied'));
+    });
+    m.querySelectorAll('a').forEach(l => l.addEventListener('click', () => m.remove()));
+    btn.parentElement.appendChild(m);
+    setTimeout(() => document.addEventListener('click', function close(ev) {
+        if (!m.contains(ev.target)) { m.remove(); document.removeEventListener('click', close); }
+    }), 0);
+}
+
+// Apertura da link condiviso: porta alla scheda e la evidenzia (una volta sola)
+let sharedAnchorDone = false;
+function focusSharedAnimal() {
+    if (sharedAnchorDone || !location.hash.startsWith('#esemplare-')) return;
+    const card = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!card) return;
+    sharedAnchorDone = true;
+    card.classList.add('in-view');
+    setTimeout(() => {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.add('shared-focus');
+        setTimeout(() => card.classList.remove('shared-focus'), 4000);
+    }, 150);
 }
 
 function renderAnimali() {
@@ -904,6 +1022,7 @@ function renderAnimali() {
     formatBornDates();
     updateSexOptions();
     applyAvailFilters();
+    focusSharedAnimal();
 }
 
 // Elenco esemplari: due fonti lette in parallelo.
