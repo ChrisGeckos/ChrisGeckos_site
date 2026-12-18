@@ -166,6 +166,8 @@ const translations = {
         "share-price": "Prezzo",
         "share-born": "Nato/a",
         "btn-copy-card": "Copia scheda",
+        "share-card": "Condividi scheda",
+        "share-photo": "Condividi solo foto",
         "copy-image": "Copia immagine",
         "copy-text": "Copia testo e link",
         "download-image": "Scarica immagine",
@@ -378,6 +380,8 @@ const translations = {
         "share-price": "Price",
         "share-born": "Born",
         "btn-copy-card": "Copy card",
+        "share-card": "Share card",
+        "share-photo": "Share photo only",
         "copy-image": "Copy image",
         "copy-text": "Copy text and link",
         "download-image": "Download image",
@@ -881,7 +885,7 @@ function buildAnimalCard(a) {
         sh.className = 'share-btn';
         if (canShareFromPhone()) {
             sh.innerHTML = `<i class="fa-solid fa-share-nodes"></i> <span data-i18n="btn-share">${esc(t('btn-share'))}</span>`;
-            sh.addEventListener('click', e => { e.stopPropagation(); shareAnimal(a, card, sh); });
+            sh.addEventListener('click', e => { e.stopPropagation(); openPhoneShareMenu(a, card, sh); });
         } else {
             sh.innerHTML = `<i class="fa-solid fa-copy"></i> <span data-i18n="btn-copy-card">${esc(t('btn-copy-card'))}</span>`;
             sh.addEventListener('click', e => { e.stopPropagation(); openCopyMenu(a, card, sh); });
@@ -1186,6 +1190,51 @@ function openCopyMenu(a, card, btn) {
                 if (blob) download(blob);
                 showNotification(t('copy-image-failed'));
             }
+        }
+    }));
+    btn.parentElement.appendChild(m);
+    setTimeout(() => document.addEventListener('click', function close(ev) {
+        if (!m.contains(ev.target)) { m.remove(); document.removeEventListener('click', close); }
+    }), 0);
+}
+
+// ===== Telefono: menu "Condividi" con scheda grafica o sola foto =====
+// Le immagini si preparano appena si apre il menu, così al tocco la condivisione parte subito
+// (alcuni telefoni annullano la condivisione se passa troppo tempo dal tocco).
+function openPhoneShareMenu(a, card, btn) {
+    const t = k => translations[currentLang][k];
+    document.querySelectorAll('.share-menu').forEach(m => m.remove());
+    const url = animalShareUrl(a.cod);
+    const text = animalShareText(a, card);
+    const title = 'ChrisGeckos - ' + a.cod;
+    const base = 'ChrisGeckos_' + photoFileName(a.cod, 0).replace(/\.webp$/, '');
+    const cardFileP = drawAnimalCardImage(a, card).then(b => b ? new File([b], base + '.png', { type: 'image/png' }) : null).catch(() => null);
+    const photoFileP = animalShareImage(a);
+    const m = document.createElement('div');
+    m.className = 'share-menu';
+    m.innerHTML = `
+        <button type="button" data-act="card"><i class="fa-solid fa-id-card" style="color:#22c55e"></i> ${esc(t('share-card'))}</button>
+        ${a.foto.length ? `<button type="button" data-act="photo"><i class="fa-solid fa-image" style="color:#eab308"></i> ${esc(t('share-photo'))}</button>` : ''}
+        <button type="button" data-act="save"><i class="fa-solid fa-download" style="color:#d1d5db"></i> ${esc(t('download-image'))}</button>`;
+    const download = file => {
+        const l = document.createElement('a');
+        l.href = URL.createObjectURL(file); l.download = file.name;
+        document.body.appendChild(l); l.click(); l.remove();
+        setTimeout(() => URL.revokeObjectURL(l.href), 5000);
+    };
+    m.querySelectorAll('button').forEach(b => b.addEventListener('click', async () => {
+        const act = b.dataset.act;
+        m.remove();
+        const file = await (act === 'photo' ? photoFileP : cardFileP);
+        if (act === 'save') { if (file) download(file); return; }
+        const withFile = { title, text: text + '\n\n' + url, files: file ? [file] : [] };
+        try {
+            if (file && navigator.canShare && navigator.canShare(withFile)) await navigator.share(withFile);
+            else await navigator.share({ title, text, url });
+        } catch (e) {
+            if (e && e.name === 'AbortError') return;          // condivisione annullata dall'utente
+            if (file && act === 'card') { download(file); showNotification(t('copy-image-failed')); }
+            else openShareMenu(btn, text, url);
         }
     }));
     btn.parentElement.appendChild(m);
