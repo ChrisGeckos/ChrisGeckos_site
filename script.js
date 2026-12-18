@@ -165,6 +165,13 @@ const translations = {
         "share-copied": "Link copiato!",
         "share-price": "Prezzo",
         "share-born": "Nato/a",
+        "btn-copy-card": "Copia scheda",
+        "copy-image": "Copia immagine",
+        "copy-text": "Copia testo e link",
+        "download-image": "Scarica immagine",
+        "copied-image": "Scheda copiata! Incolla con Ctrl+V",
+        "copied-text": "Testo e link copiati!",
+        "copy-image-failed": "Il browser non permette di copiare l'immagine: è stata scaricata",
         "no-avail-msg": "Nessun esemplare trovato con i filtri selezionati.",
         "shows-title": "PROGRAMMA FIERE",
         "shows-subtitle": "Qui sotto sono riportati gli eventi ai quali saremo presenti, venite a trovarci!",
@@ -370,6 +377,13 @@ const translations = {
         "share-copied": "Link copied!",
         "share-price": "Price",
         "share-born": "Born",
+        "btn-copy-card": "Copy card",
+        "copy-image": "Copy image",
+        "copy-text": "Copy text and link",
+        "download-image": "Download image",
+        "copied-image": "Card copied! Paste with Ctrl+V",
+        "copied-text": "Text and link copied!",
+        "copy-image-failed": "Your browser can't copy images: it has been downloaded instead",
         "no-avail-msg": "No specimens found with the selected filters.",
         "shows-title": "SHOW SCHEDULE",
         "shows-subtitle": "Below are the events where we will be present, come visit us!",
@@ -861,14 +875,18 @@ function buildAnimalCard(a) {
         b.innerHTML = `<span data-i18n="btn-book-request">${esc(t('btn-book-request'))}</span>`;
         b.addEventListener('click', () => richiediInfo(a.cod));
         // Pulsante di condivisione (solo telefoni e tablet): foto + dati dell'esemplare + link diretto alla scheda
-        if (canShareFromPhone()) {
+        // Da computer: "Copia scheda" (immagine della scheda, testo, link)
         const sh = document.createElement('button');
         sh.type = 'button';
         sh.className = 'share-btn';
-        sh.innerHTML = `<i class="fa-solid fa-share-nodes"></i> <span data-i18n="btn-share">${esc(t('btn-share'))}</span>`;
-        sh.addEventListener('click', e => { e.stopPropagation(); shareAnimal(a, card, sh); });
-        act.appendChild(sh);
+        if (canShareFromPhone()) {
+            sh.innerHTML = `<i class="fa-solid fa-share-nodes"></i> <span data-i18n="btn-share">${esc(t('btn-share'))}</span>`;
+            sh.addEventListener('click', e => { e.stopPropagation(); shareAnimal(a, card, sh); });
+        } else {
+            sh.innerHTML = `<i class="fa-solid fa-copy"></i> <span data-i18n="btn-copy-card">${esc(t('btn-copy-card'))}</span>`;
+            sh.addEventListener('click', e => { e.stopPropagation(); openCopyMenu(a, card, sh); });
         }
+        act.appendChild(sh);
         act.appendChild(b);
     }
     observeReveal(card);
@@ -971,6 +989,209 @@ function focusSharedAnimal() {
         card.classList.add('shared-focus');
         setTimeout(() => card.classList.remove('shared-focus'), 4000);
     }, 150);
+}
+
+// ===== Immagine della scheda (computer): stessa grafica della scheda sul sito, da copiare o scaricare =====
+function canvasWrap(ctx, text, maxW) {
+    const words = String(text).split(/\s+/).filter(Boolean), lines = [];
+    let cur = '';
+    words.forEach(w => {
+        const test = cur ? cur + ' ' + w : w;
+        if (ctx.measureText(test).width <= maxW || !cur) cur = test; else { lines.push(cur); cur = w; }
+    });
+    if (cur) lines.push(cur);
+    return lines;
+}
+function canvasRoundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+async function loadBitmap(url) {
+    try {
+        const res = await fetchTimeout(url, 8000);
+        if (!res.ok) return null;
+        return await createImageBitmap(await res.blob());
+    } catch (e) { return null; }
+}
+
+async function drawAnimalCardImage(a, card) {
+    const t = k => translations[currentLang][k];
+    const W = 1080, PH = 810, PAD = 60;
+    const GREEN = '#22c55e', YELLOW = '#eab308', BG = '#07160c';
+    try {
+        await Promise.all(['800 50px Montserrat', '900 60px Montserrat', '700 34px Inter', '600 34px Inter'].map(f => document.fonts.load(f)));
+    } catch (e) { /* si usano i caratteri di sistema */ }
+    const [photo, logo] = await Promise.all([
+        a.foto.length ? loadBitmap(LOCAL_PHOTO_DIR + encodeURIComponent(photoFileName(a.cod, 0))) : null,
+        loadBitmap('logochrisgeckos1.png')
+    ]);
+
+    // Misure del testo per calcolare l'altezza
+    const m = document.createElement('canvas').getContext('2d');
+    const priceTxt = a.prezzo !== null ? '€' + (a.prezzo % 1 ? a.prezzo.toFixed(2) : a.prezzo) : '';
+    m.font = '900 64px Montserrat';
+    const priceW = priceTxt ? m.measureText(priceTxt).width + 30 : 0;
+    m.font = '800 50px Montserrat';
+    const spLines = canvasWrap(m, a.specie, W - PAD * 2 - priceW);
+    m.font = '700 34px Inter';
+    const morphLabelW = m.measureText('Morph: ').width;
+    m.font = '700 34px Inter';
+    const morphLines = a.morph ? canvasWrap(m, a.morph, W - PAD * 2 - morphLabelW) : [];
+    const H = PH + PAD + spLines.length * 62 + (morphLines.length ? 14 + morphLines.length * 46 : 0) + 40 + 2 * 64 + 30 + 120;
+
+    const c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
+
+    // Foto: intera nel riquadro 4:3, ai lati la stessa foto sfocata e scurita (come sul sito)
+    if (photo) {
+        const cover = Math.max(W / photo.width, PH / photo.height);
+        ctx.save();
+        ctx.beginPath(); ctx.rect(0, 0, W, PH); ctx.clip();   // lo sfocato resta dentro il riquadro della foto
+        ctx.filter = 'blur(28px) brightness(0.55)';
+        ctx.drawImage(photo, (W - photo.width * cover) / 2 - 40, (PH - photo.height * cover) / 2 - 40, photo.width * cover + 80, photo.height * cover + 80);
+        ctx.restore();
+        ctx.filter = 'none';
+        const fit = Math.min(W / photo.width, PH / photo.height);
+        const pw = photo.width * fit, ph = photo.height * fit;
+        ctx.drawImage(photo, (W - pw) / 2, (PH - ph) / 2, pw, ph);
+    } else {
+        const g = ctx.createLinearGradient(0, 0, 0, PH);
+        g.addColorStop(0, '#123d22'); g.addColorStop(1, '#07160c');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, PH);
+        if (logo) { const s = 260 / Math.max(logo.width, logo.height); ctx.drawImage(logo, (W - logo.width * s) / 2, (PH - logo.height * s) / 2, logo.width * s, logo.height * s); }
+    }
+    // Etichette sulla foto
+    ctx.font = '800 30px Inter';
+    const st = t('status-available'), stW = ctx.measureText(st).width + 48;
+    ctx.fillStyle = GREEN; canvasRoundRect(ctx, W - stW - 30, 30, stW, 58, 29); ctx.fill();
+    ctx.fillStyle = '#000'; ctx.textBaseline = 'middle'; ctx.fillText(st, W - stW - 30 + 24, 60);
+    if (a.proven) {
+        ctx.font = '800 26px Inter';
+        const pv = t('badge-breeder'), pvW = ctx.measureText(pv).width + 40;
+        ctx.fillStyle = 'rgba(0,0,0,.7)'; canvasRoundRect(ctx, 30, 30, pvW, 54, 27); ctx.fill();
+        ctx.strokeStyle = YELLOW; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = YELLOW; ctx.fillText(pv, 50, 58);
+    }
+    ctx.fillStyle = GREEN; ctx.fillRect(0, PH, W, 4);
+
+    // Specie e prezzo
+    ctx.textBaseline = 'top';
+    let y = PH + PAD;
+    if (priceTxt) { ctx.font = '900 64px Montserrat'; ctx.fillStyle = GREEN; ctx.textAlign = 'right'; ctx.fillText(priceTxt, W - PAD, y - 4); ctx.textAlign = 'left'; }
+    ctx.font = '800 50px Montserrat'; ctx.fillStyle = '#fff';
+    spLines.forEach(l => { ctx.fillText(l, PAD, y); y += 62; });
+    // Morph
+    if (morphLines.length) {
+        y += 14;
+        ctx.font = '700 34px Inter';
+        morphLines.forEach((l, i) => {
+            let x = PAD;
+            if (i === 0) { ctx.fillStyle = '#fff'; ctx.fillText('Morph: ', x, y); }
+            x += morphLabelW;
+            ctx.fillStyle = YELLOW; ctx.fillText(l, x, y);
+            y += 46;
+        });
+    }
+    // Dati
+    y += 26;
+    ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.fillRect(PAD, y, W - PAD * 2, 2); y += 30;
+    const born = card.querySelector('.born-date');
+    const sexSym = a.sex === 'Maschio' ? ['♂', '#38bdf8'] : a.sex === 'Femmina' ? ['♀', '#f472b6'] : null;
+    const cells = [
+        [t('code-label'), a.cod, null],
+        [t('sex-label'), t(sexI18nKey(a.sex)), sexSym],
+        [t('born-label'), born && born.textContent.trim() ? born.textContent.trim() : '-', null],
+        [t('notes-label'), a.note || '-', null]
+    ];
+    const colW = (W - PAD * 2) / 2;
+    cells.forEach(([label, val, sym], i) => {
+        const x = PAD + (i % 2) * colW, yy = y + Math.floor(i / 2) * 64;
+        ctx.font = '700 32px Inter'; ctx.fillStyle = '#d1d5db';
+        ctx.fillText(label, x, yy);
+        const lw = ctx.measureText(label + ' ').width;
+        ctx.font = (i === 0 ? '800' : '600') + ' 32px Inter'; ctx.fillStyle = YELLOW;
+        let v = String(val);
+        while (ctx.measureText(v).width > colW - lw - 60 && v.length > 4) v = v.slice(0, -2);
+        if (v !== String(val)) v = v.replace(/.$/, '…');
+        ctx.fillText(v, x + lw, yy);
+        if (sym) { const vw = ctx.measureText(v + ' ').width; ctx.font = '900 42px "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols", sans-serif'; ctx.fillStyle = sym[1]; ctx.fillText(sym[0], x + lw + vw, yy - 6); }
+    });
+    y += 2 * 64;
+
+    // Piede: logo, nome e indirizzo del sito
+    ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.fillRect(PAD, y, W - PAD * 2, 2);
+    y += 30;
+    let x = PAD;
+    if (logo) { const s = 60 / logo.height; ctx.drawImage(logo, x, y, logo.width * s, 60); x += logo.width * s + 16; }
+    ctx.textBaseline = 'middle';
+    ctx.font = '900 40px Montserrat';
+    ctx.fillStyle = GREEN; ctx.fillText('CHRIS', x, y + 31);
+    ctx.fillStyle = YELLOW; ctx.fillText('GECKOS', x + ctx.measureText('CHRIS').width, y + 31);
+    ctx.font = '600 30px Inter'; ctx.fillStyle = '#9ca3af'; ctx.textAlign = 'right';
+    ctx.fillText(location.host || 'chrisgeckos.it', W - PAD, y + 31);
+    ctx.textAlign = 'left';
+
+    return new Promise(r => c.toBlob(r, 'image/png'));
+}
+
+function openCopyMenu(a, card, btn) {
+    const t = k => translations[currentLang][k];
+    document.querySelectorAll('.share-menu').forEach(m => m.remove());
+    const url = animalShareUrl(a.cod);
+    const text = animalShareText(a, card) + '\n\n' + url;
+    const m = document.createElement('div');
+    m.className = 'share-menu';
+    m.innerHTML = `
+        <button type="button" data-act="img"><i class="fa-solid fa-image" style="color:#22c55e"></i> ${esc(t('copy-image'))}</button>
+        <button type="button" data-act="txt"><i class="fa-solid fa-align-left" style="color:#eab308"></i> ${esc(t('copy-text'))}</button>
+        <button type="button" data-act="link"><i class="fa-solid fa-link" style="color:#38bdf8"></i> ${esc(t('share-copy'))}</button>
+        <button type="button" data-act="dl"><i class="fa-solid fa-download" style="color:#d1d5db"></i> ${esc(t('download-image'))}</button>`;
+    const copyText = async s => {
+        try { await navigator.clipboard.writeText(s); } catch (e) {
+            const ta = document.createElement('textarea'); ta.value = s; document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); } catch (e2) {} ta.remove();
+        }
+    };
+    const download = blob => {
+        const l = document.createElement('a');
+        l.href = URL.createObjectURL(blob);
+        l.download = 'ChrisGeckos_' + photoFileName(a.cod, 0).replace(/\.webp$/, '') + '.png';
+        document.body.appendChild(l); l.click(); l.remove();
+        setTimeout(() => URL.revokeObjectURL(l.href), 5000);
+    };
+    m.querySelectorAll('button').forEach(b => b.addEventListener('click', async () => {
+        const act = b.dataset.act;
+        m.remove();
+        if (act === 'txt') { await copyText(text); showNotification(t('copied-text')); return; }
+        if (act === 'link') { await copyText(url); showNotification(t('share-copied')); return; }
+        const blobPromise = drawAnimalCardImage(a, card);
+        if (act === 'dl') { const blob = await blobPromise; if (blob) download(blob); return; }
+        // Immagine negli appunti (con il link come testo, per i programmi che lo accettano)
+        try {
+            if (!window.ClipboardItem || !navigator.clipboard || !navigator.clipboard.write) throw new Error('no clipboard');
+            await navigator.clipboard.write([new ClipboardItem({
+                'image/png': blobPromise,
+                'text/plain': new Blob([text], { type: 'text/plain' })
+            })]);
+            showNotification(t('copied-image'));
+        } catch (e) {
+            try {   // alcuni browser accettano solo l'immagine
+                await navigator.clipboard.write([new ClipboardItem({ 'image/png': blobPromise })]);
+                showNotification(t('copied-image'));
+            } catch (e2) {
+                const blob = await blobPromise;
+                if (blob) download(blob);
+                showNotification(t('copy-image-failed'));
+            }
+        }
+    }));
+    btn.parentElement.appendChild(m);
+    setTimeout(() => document.addEventListener('click', function close(ev) {
+        if (!m.contains(ev.target)) { m.remove(); document.removeEventListener('click', close); }
+    }), 0);
 }
 
 function renderAnimali() {
