@@ -1,1056 +1,314 @@
 <!DOCTYPE html>
-<html>
+<html lang="it" class="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" id="vp" content="width=device-width, initial-scale=1">
-<title>Magazzino</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#1f5fbf">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Magazzino">
-<style>
-:root{--c:#1f5fbf;--bg:#f3f5f8;--txt:#1d2125;--mut:#667085;--warn:#a15c00;--err:#c62828;--ok:#1a7f37;
-  --card:#fff;--soft:#eef2f8;--soft2:#e6eefb;--bord:#c9cfd8;--line:#e3e8f0;--zero:#d32f2f;--basso:#e67e00;--zerobg:#fdecea;--bassobg:#fff1db;color-scheme:light}
-html.dark{--c:#4a8bf0;--bg:#0f141b;--txt:#e6e9ef;--mut:#98a2b3;--warn:#f5a524;--err:#ff6b6b;--ok:#4cc38a;
-  --card:#1a212b;--soft:#243041;--soft2:#22324d;--bord:#3a4658;--line:#2a3442;--zero:#ff6b6b;--basso:#f5a524;--zerobg:#3a1d20;--bassobg:#3a2c12;color-scheme:dark}
-html.dark header{background:#16335f}
-*{box-sizing:border-box}
-body{margin:0;padding-bottom:calc(72px + env(safe-area-inset-bottom)) !important;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt)}
-header{position:sticky;top:0;z-index:5;background:var(--c);color:#fff;padding:12px 16px;font-weight:600;font-size:17px;display:flex;justify-content:space-between;align-items:center}
-header a{color:#fff;font-size:13px;font-weight:400}
-main{max-width:920px;margin:0 auto;padding:12px}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 8px rgba(0,0,0,.06)}
-nav button{flex:1;border:0;background:none;padding:6px 0 8px;font:inherit;font-size:11px;font-weight:600;color:var(--mut);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
-nav .ni{font-size:22px;line-height:30px;width:56px;border-radius:99px;transition:background .15s}
-nav button.on{color:var(--c);font-weight:700}
-nav button.on .ni{background:var(--soft2)}
-.card{background:var(--card);border-radius:10px;padding:12px;margin-bottom:10px;box-shadow:0 1px 2px rgba(0,0,0,.07)}
-.click{cursor:pointer}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.grow{flex:1;min-width:130px}
-input,select,textarea{font:inherit;padding:9px;border:1px solid var(--bord);border-radius:8px;width:100%;background:var(--card);color:inherit}
-input[type=checkbox]{width:auto}
-.b{font:inherit;border:0;border-radius:8px;padding:10px 14px;background:var(--c);color:#fff;font-weight:600;cursor:pointer}
-.b.s{background:var(--soft2);color:var(--c)}
-.b.d{background:var(--zerobg);color:var(--err)}
-.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;background:var(--soft);margin:4px 4px 0 0}
-.pill.low{background:var(--bassobg);color:var(--warn);font-weight:600}
-.pill.in{background:#e3f4e8;color:var(--ok)}
-.mut{color:var(--mut);font-size:13px}
-h2{font-size:15px;margin:18px -12px 8px;padding:8px 12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;position:sticky;top:calc(54px + env(safe-area-inset-top));z-index:3;background:var(--bg)}
-h2.catR{color:var(--zero)}
-.lis{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:8px;margin-bottom:12px}
-.lis button{font:inherit;font-weight:700;font-size:16px;padding:12px 6px;border-radius:10px;border:2px solid var(--bord);background:var(--card);color:var(--c);cursor:pointer}
-.lis button small{display:block;font-size:12px;font-weight:400;color:var(--mut);margin-top:2px}
-.lis button.on{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 2px 6px rgba(31,95,191,.35)}
-.lis button.on small{color:#dfe8fb}
-.art{padding:10px 12px}
-.art.on{box-shadow:0 0 0 2px var(--c)}
-.riga{display:flex;align-items:center;gap:8px;cursor:pointer}
-.riga .mut{font-size:12px}
-.num{cursor:pointer;border:1px solid var(--bord);min-width:62px;text-align:center;background:var(--soft);border-radius:8px;padding:4px 2px;line-height:1.1}
-.num small{display:block;font-size:10px;color:var(--mut)}
-.num b{font-size:18px}
-.foto{width:48px;height:48px;flex:0 0 48px;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:26px;background:var(--soft);border:1px solid var(--line)}
-.foto img{width:100%;height:100%;object-fit:cover;display:block}
-.num.zero{background:var(--zerobg);border-color:var(--zero)}.num.zero b{color:var(--zero)}
-.num.basso{background:var(--bassobg);border-color:var(--basso)}.num.basso b{color:var(--basso)}
-.pill.zero{background:var(--zerobg);color:var(--zero);font-weight:600}
-.coda{background:#ffc107;color:#1d2125;border-radius:99px;padding:2px 8px;font-size:12px;font-weight:700;cursor:pointer}
-.tema{background:none;border:0;font-size:18px;cursor:pointer;padding:0 4px;line-height:1}
-.modo{display:flex;align-items:center;gap:10px;width:100%;margin-bottom:12px;background:var(--card,#fff);color:inherit;border:2px dashed #ffc107;border-radius:14px;padding:10px 14px;font-size:15px;font-weight:600;cursor:pointer;text-align:left}
-.modo small{display:block;font-weight:400;opacity:.7;font-size:12px}
-#bannerModo{background:#fff3cd;color:#7a5a00;border-bottom:1px solid #f0d58a;padding:8px 14px;font-size:14px;display:flex;align-items:center;gap:8px;position:sticky;top:54px;z-index:4}
-html.dark #bannerModo{background:#3d3412;color:#ffe08a;border-color:#6b5a1d}
-#bannerModo button{margin-left:auto;background:#ffc107;color:#1d2125;border:0;border-radius:99px;padding:5px 12px;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
-.az{margin-top:10px;border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px}
-.qta{display:grid;grid-template-columns:48px 1fr 48px;gap:6px}
-.qta input{text-align:center;font-size:18px}
-.due{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.hdx{display:flex;align-items:center;gap:12px}
-header{position:sticky}
-.ico{position:absolute;left:50%;top:50%;margin:-19px 0 0 -19px;width:38px;height:38px;border-radius:50%;border:0;background:#ffc107;color:#1d2125;font-size:22px;font-weight:700;line-height:38px;padding:0;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25)}
-.ico.gira{animation:gira 1s linear infinite}
-@keyframes gira{to{transform:rotate(360deg)}}
-.cerca{position:relative}
-.cerca input{padding-right:38px}
-.cerca .x{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:var(--line);color:var(--txt);border-radius:50%;width:28px;height:28px;font-size:14px;cursor:pointer}
-.azr{display:grid;grid-template-columns:42px 52px 42px 1fr 1fr;gap:6px;align-items:stretch}
-.azr .b{padding:0 6px;height:44px;font-size:15px;white-space:nowrap}
-.azr input{text-align:center;font-size:18px;padding:0;height:44px}
-.b.meno{background:#d32f2f;color:#fff;font-size:22px}
-.b.piu{background:#1a7f37;color:#fff;font-size:22px}
-body.semp{touch-action:manipulation}
-body.semp input,body.semp select{font-size:16px}
-.pop{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:40;display:flex;align-items:flex-start;justify-content:center;padding:60px 12px 12px}
-.popc{background:var(--card);border-radius:14px;width:100%;max-width:520px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.3)}
-.poph{background:#f59e0b;color:#1d2125;font-weight:700;padding:12px 14px;font-size:16px}
-.popq{display:grid;grid-template-columns:56px 1fr 56px;gap:8px}
-.popq .b{height:52px;padding:0}
-.popq input{height:52px;text-align:center;font-size:24px;font-weight:700;padding:0}
-.lnk{font:inherit;font-size:13px;border:0;background:none;color:var(--c);padding:6px 0;cursor:pointer;text-align:center}
-h3{margin:0 0 8px}
-label{display:block;font-size:13px;color:var(--mut);margin:8px 0 3px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
-table{width:100%;border-collapse:collapse}
-td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
-th{font-size:12px;color:var(--mut);font-weight:600}
-.n{text-align:right;white-space:nowrap}
-td input{padding:6px;max-width:110px;text-align:right}
-#modal{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.4);display:none;align-items:flex-end;justify-content:center}
-#modal .box{background:var(--card);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:14px 14px 0 0;padding:16px 16px 24px}
-@media(min-width:700px){#modal{align-items:center}#modal .box{border-radius:14px}}
-#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:8px;display:none;z-index:20;max-width:90%}
-#toast.err{background:var(--err)}
-#toast.ok{background:var(--ok);font-weight:600}
-.marca{display:flex;align-items:center;gap:6px;font-size:14px}
-.marca img{height:44px;width:auto;display:block}
-header{min-height:54px;padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:8px}
-.sk{height:62px;border-radius:10px;margin-bottom:10px;background:linear-gradient(90deg,var(--card) 25%,var(--soft) 50%,var(--card) 75%);background-size:200% 100%;animation:sk 1.2s linear infinite}
-.sk:first-child{height:44px;width:60%}
-@keyframes sk{from{background-position:200% 0}to{background-position:-200% 0}}
-.ini h3{display:flex;align-items:center;gap:8px}
-.rio{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
-.rio:last-child{border-bottom:0}
-.rio .x{border:0;background:var(--zerobg);color:var(--zero);border-radius:50%;width:30px;height:30px;font-size:14px;cursor:pointer;flex:0 0 30px}
-.spunta,input.spunta{width:26px;height:26px;margin:0;accent-color:var(--ok);cursor:pointer}
-tr.ok td{background:rgba(26,127,55,.12)}
-tr.fatto td{opacity:.55}
-#modal h2{position:static;margin:18px 0 8px;padding:0;background:none}
-.b:disabled{opacity:.5;cursor:default}
-.kr{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;background:var(--card)}
-.kr.ok{background:rgba(26,127,55,.10);border-color:rgba(26,127,55,.35)}
-.krt{display:flex;gap:10px;align-items:flex-start;margin:0;color:var(--txt);font-size:15px;cursor:pointer}
-.krq{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.krq label{margin:0 0 3px;font-size:12px}
-.kpm{display:grid;grid-template-columns:36px 1fr 36px;gap:4px}
-.kpm .b{height:36px;padding:0;font-size:20px}
-.kpm input{text-align:center;font-size:16px;height:36px;padding:0}
-.stato{font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;white-space:nowrap}
-#busy{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,transparent,#fff,transparent);background-size:50% 100%;animation:b 1s linear infinite;display:none;z-index:30}
-@keyframes b{from{background-position:-50% 0}to{background-position:150% 0}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChrisGeckos | Rettili e terraristica a Treviso</title>
+    <meta name="description" content="Allevamento di rettili e terraristica a Treviso: gechi leopardini, ocelot, crestati, gargoyle e geco del lutto, terrari, schede di allevamento, fiere e herping.">
+    <meta name="keywords" content="rettili, terraristica, terrari, herping, herp, gechi leopardini, geco leopardino, allevamento rettili, Treviso, geco ocelot, Paroedura picta, geco crestato, Correlophus ciliatus, geco gargoyle, Rhacodactylus auriculatus, geco del lutto, Lepidodactylus lugubris">
+    <link rel="canonical" href="https://chrisgeckos.it/">
+    <meta name="theme-color" content="#000000">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ChrisGeckos">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:title" content="ChrisGeckos | Rettili e terraristica a Treviso">
+    <meta property="og:description" content="Allevamento di rettili e terraristica a Treviso: gechi leopardini, ocelot, crestati, gargoyle e geco del lutto, terrari, schede di allevamento, fiere e herping.">
+    <meta property="og:url" content="https://chrisgeckos.it/">
+    <meta property="og:image" content="https://chrisgeckos.it/geco-home.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ChrisGeckos | Rettili e terraristica a Treviso">
+    <meta name="twitter:description" content="Allevamento di rettili e terraristica a Treviso: gechi leopardini, ocelot, crestati, gargoyle e geco del lutto, terrari, schede di allevamento, fiere e herping.">
+    <meta name="twitter:image" content="https://chrisgeckos.it/geco-home.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://chrisgeckos.it/#organization", "name": "ChrisGeckos", "url": "https://chrisgeckos.it/", "logo": "https://chrisgeckos.it/favicon-chrisgeckos.png", "email": "chrisgeckostv@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Nervesa della Battaglia", "addressRegion": "TV", "addressCountry": "IT"}, "knowsAbout":["Rettili","Terraristica","Terrari","Herping","Herp","Gechi leopardini","Eublepharis macularius","Paroedura picta","Geco ocelot","Lepidodactylus lugubris","Geco del lutto","Correlophus ciliatus","Geco crestato","Rhacodactylus auriculatus","Geco gargoyle"],"sameAs": ["https://www.instagram.com/chrisgeckos/", "https://www.facebook.com/chrisgeckos"]}, {"@type": "WebSite", "@id": "https://chrisgeckos.it/#website", "url": "https://chrisgeckos.it/", "name": "ChrisGeckos", "inLanguage": "it", "publisher": {"@id": "https://chrisgeckos.it/#organization"}}]}</script>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css?v=10">
+    <link rel="stylesheet" href="tailwind.css?v=10">
 </head>
-<body>
-<header><span class="marca"><img src="logo-barra.png" alt="ChrisGeckos"><span>Magazzino</span></span><button id="agg" class="ico" title="Aggiorna dal foglio" aria-label="Aggiorna dal foglio" onclick="ricarica()" style="display:none">⟳</button><span class="hdx"><span id="coda" class="coda" style="display:none" onclick="svuotaCoda()" title="Movimenti in attesa di rete"></span><button class="tema" id="tema" onclick="cambiaTema()" aria-label="Tema chiaro o scuro">🌙</button><a id="linkFoglio" href="#" target="_blank">Apri foglio</a></span></header>
-<div id="busy"></div>
-<div id="bannerModo" style="display:none"></div>
-<main id="view"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></main>
-<nav id="nav" style="display:none"></nav>
-<div id="modal"><div class="box" id="mbox"></div></div>
-<div id="toast"></div>
+<body class="flex flex-col min-h-screen">
 
-<script>
-let D = null;                       // dati dal foglio
-const S = { v: 'inizio', q: '', cat: '', listino: '', chiusi: false };
-const TIPI = ['Porto via', 'Rientro', 'Venduto', 'Venduto da magazzino', 'Carico', 'Scarico', 'Inventario', 'Correggi in vendita'];
+    <!-- NAVBAR -->
+    <header class="sticky top-0 z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo Nav -->
+                <a href="index.html" class="flex items-center gap-2 sm:gap-3 min-w-0">
+                    <img src="logochrisgeckos1.png" alt="ChrisGeckos Logo" class="h-10 sm:h-12 min-[960px]:max-[1099px]:h-10 w-auto max-w-[28vw] sm:max-w-none object-contain shrink-0" onerror="this.src='https://placehold.co/150x50/06150b/22c55e?text=CHRISGECKOS'">
+                    <span class="site-title font-black tracking-wider title-green whitespace-nowrap">CHRIS<span class="title-yellow">GECKOS</span></span>
+                </a>
 
-/* ---------- utilità ---------- */
-const $ = id => document.getElementById(id);
-const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const js = v => esc(JSON.stringify(v));   // valore sicuro dentro onclick="…"
-const num = v => { const n = parseFloat(String(v == null ? '' : v).replace(',', '.')); return isNaN(n) ? 0 : n; };
-const eur = n => (n || 0).toLocaleString('it-IT', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const qf = n => (n || 0).toLocaleString('it-IT');
-const pct = n => isFinite(n) ? Math.round(n).toLocaleString('it-IT') + '%' : '–';
-const art = c => D.articoli.find(a => a.codice === c);
-const nomeArt = a => (a.nome + ' ' + (a.varianti || '')).trim();
-const dataIt = s => s ? String(s).split('-').reverse().join('/') : '';
-const options = (list, sel) => list.map(x => `<option ${x === sel ? 'selected' : ''}>${esc(x)}</option>`).join('');
-const datalist = (id, list) => `<datalist id="${id}">${list.map(x => `<option value="${esc(x)}">`).join('')}</datalist>`;
-const prezzo = (listino, codice) => { const v = (D.prezzi[listino] || {})[codice]; return { prezzo: v == null ? null : v }; };
-const etichetta = a => nomeArt(a) + ' · ' + a.codice;
-const codiceDa = v => { const s = String(v || ''), i = s.lastIndexOf(' · '); return (i >= 0 ? s.slice(i + 3) : s).trim(); };
-const listino = nome => D.listini.find(l => l.nome === nome);
+                <!-- Desktop Nav Links -->
+                <nav class="hidden min-[960px]:flex items-center space-x-0.5 min-[1100px]:space-x-1">
+                    <a href="index.html" id="nav-home" class="nav-btn whitespace-nowrap px-1.5 min-[1100px]:px-2 xl:px-3 py-2 rounded-lg font-semibold text-[12px] min-[1100px]:text-[13px] xl:text-sm transition-all text-brandYellow">Home</a>
+                    <a href="chi-siamo.html" id="nav-chi-siamo" class="nav-btn whitespace-nowrap px-1.5 min-[1100px]:px-2 xl:px-3 py-2 rounded-lg font-semibold text-[12px] min-[1100px]:text-[13px] xl:text-sm transition-all text-gray-300 hover:text-brandGreen hover:bg-white/5"><span data-i18n="nav-about">Chi Siamo?</span></a>
+                    <a href="schede.html" id="nav-schede" class="nav-btn whitespace-nowrap px-1.5 min-[1100px]:px-2 xl:px-3 py-2 rounded-lg font-semibold text-[12px] min-[1100px]:text-[13px] xl:text-sm transition-all text-gray-300 hover:text-brandGreen hover:bg-white/5"><span data-i18n="nav-guides">Schede Allevamento</span></a>
+                    <a href="disponibilita.html" id="nav-disponibilita" class="nav-btn whitespace-nowrap px-1.5 min-[1100px]:px-2 xl:px-3 py-2 rounded-lg font-semibold text-[12px] min-[1100px]:text-[13px] xl:text-sm transition-all text-gray-300 hover:text-brandGreen hover:bg-white/5"><span data-i18n="nav-available">Disponibilità</span></a>
+                    <a href="fiere.html" id="nav-fiere" class="nav-btn whitespace-nowrap px-1.5 min-[1100px]:px-2 xl:px-3 py-2 rounded-lg font-semibold text-[12px] min-[1100px]:text-[13px] xl:text-sm transition-all text-gray-300 hover:text-brandGreen hover:bg-white/5"><span data-i18n="nav-shows">Programma Fiere</span></a>
+                    <a href="contatti.html" id="nav-contatti" class="nav-btn whitespace-nowrap px-1.5 min-[1100px]:px-2 xl:px-3 py-2 rounded-lg font-semibold text-[12px] min-[1100px]:text-[13px] xl:text-sm transition-all text-gray-300 hover:text-brandGreen hover:bg-white/5"><span data-i18n="nav-contact">Contatti</span></a>
+                </nav>
 
-function toast(msg, err) {
-  const t = $('toast'); t.textContent = (err ? '' : '✓ ') + msg; t.className = err ? 'err' : 'ok'; t.style.display = 'block';
-  try { if (navigator.vibrate) navigator.vibrate(err ? [60, 60, 60] : 35); } catch (e) {}
-  clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', err ? 5000 : 2200);
-}
-// memoria del PIN sul dispositivo (se il browser la blocca, resta solo finché la pagina è aperta)
-const MEM = {};
-const store = {
-  get: k => { try { return localStorage.getItem(k); } catch (e) { return MEM[k] || null; } },
-  set: (k, v) => { MEM[k] = v; try { localStorage.setItem(k, v); } catch (e) {} },
-  del: k => { delete MEM[k]; try { localStorage.removeItem(k); } catch (e) {} }
-};
-// Indirizzo dello script Google (/exec). Non è scritto qui: arriva dal link di invito
-// (…/#api=https://script.google.com/macros/s/…/exec) e resta salvato su questo dispositivo.
-(function () {
-  const m = /[#&]api=([^&]+)/.exec(location.hash);
-  if (m) { store.set('api', decodeURIComponent(m[1])); history.replaceState(null, '', location.pathname); }
-})();
-// ogni chiamata passa dallo script con il PIN salvato su questo dispositivo
-// richiesta(): senza messaggi; se manca la rete l'errore ha .rete = true
-async function richiesta(fn, args, id) {
-  const api = store.get('api');
-  if (!api) { mancaApi(); throw new Error('Manca l\'indirizzo dell\'app'); }
-  let r, j;
-  try { r = await fetch(api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ pin: store.get('pin') || '', fn, args, id }) }); }
-  catch (e) { const x = new Error('Nessuna connessione con il foglio.'); x.rete = true; throw x; }
-  try { j = await r.json(); }
-  catch (e) { const x = new Error('Il foglio non risponde.'); x.rete = true; throw x; }
-  if (!j.ok) throw new Error(j.error);
-  return j.data;
-}
-async function call(fn, ...args) {
-  $('busy').style.display = 'block';
-  try { return await richiesta(fn, args); }
-  catch (e) {
-    const msg = e.message || String(e);
-    if (/PIN non valido/.test(msg)) { store.del('pin'); login(); }
-    toast(e.rete ? msg + ' Riprova quando c\'è campo.' : msg, true);
-    throw e;
-  } finally { $('busy').style.display = 'none'; }
-}
+                <!-- Language Switcher & Mobile Menu Button -->
+                <div class="flex items-center gap-1 sm:gap-3 shrink-0">
+                    <button onclick="toggleLanguage()" id="lang-toggle-btn" class="flex items-center gap-1.5 sm:gap-2 bg-white/10 hover:bg-white/20 px-2.5 sm:px-3 py-1.5 rounded-lg border border-brandGreen/40 text-xs font-bold tracking-wider transition-all">
+                        <span class="text-brandYellow">IT</span> | <span class="text-gray-400">EN</span>
+                    </button>
 
-/* ---------- USO SENZA RETE ----------
- * I movimenti (sposta, rientro, correzioni, movimenti dell'app completa) fatti senza connessione
- * restano in coda su questo telefono e partono da soli appena torna il segnale, nello stesso ordine.
- * Ogni movimento ha un codice unico: se arriva due volte, il foglio lo registra una volta sola.
- */
-const EFFETTI = { 'Carico': [1, 0], 'Porto via': [-1, 1], 'Rientro': [1, -1], 'Venduto': [0, -1], 'Venduto da magazzino': [-1, 0], 'Scarico': [-1, 0] };
-function effetto(tipo, codice, q) {
-  const a = art(codice); if (!a) return;
-  if (tipo === 'Inventario') a.mag = q;
-  else if (tipo === 'Correggi in vendita') a.vend = q;
-  else { const e = EFFETTI[tipo]; if (e) { a.mag += e[0] * q; a.vend += e[1] * q; } }
-}
-const nuovoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-function coda() { try { return JSON.parse(store.get('coda') || '[]'); } catch (e) { return []; } }
-function scriviCoda(c) { store.set('coda', JSON.stringify(c)); segnaCoda(); }
-function segnaCoda() { const n = coda().length, b = $('coda'); if (b) { b.style.display = n ? '' : 'none'; b.textContent = '⏳ ' + n; } }
-function salvaDati() { if (D) store.set('dati', JSON.stringify(D)); }
-// giaApplicato: lo schermo è già stato aggiornato da chi chiama (app semplice)
-async function movimentoSicuro(args, giaApplicato) {
-  const id = nuovoId();
-  const accoda = () => {
-    scriviCoda(coda().concat([{ id, fn: 'movimento', args }]));
-    if (!giaApplicato) effetto(args[0], args[1], args[2]);
-    salvaDati();
-    toast('Senza rete: salvato sul telefono, lo invio appena torna il segnale');
-    return 'coda';
-  };
-  if (coda().length) return accoda();          // c'è già qualcosa in attesa: rispetto l'ordine
-  $('busy').style.display = 'block';
-  try { applica(await richiesta('movimento', args, id)); salvaDati(); return 'ok'; }
-  catch (e) {
-    if (e.rete) return accoda();
-    toast(e.message || String(e), true);
-    throw e;
-  } finally { $('busy').style.display = 'none'; }
-}
-let svuotando = false;
-async function svuotaCoda() {
-  if (svuotando || !coda().length || !store.get('pin')) return;
-  svuotando = true;
-  let inviati = 0; const rifiutati = [];
-  try {
-    while (coda().length) {
-      const x = coda()[0];
-      try { await richiesta(x.fn, x.args, x.id); }
-      catch (e) { if (e.rete) break; rifiutati.push(`${x.args[0]} ${(art(x.args[1]) ? nomeArt(art(x.args[1])) : x.args[1])}: ${e.message}`); }
-      scriviCoda(coda().slice(1)); inviati++;
-    }
-  } finally { svuotando = false; }
-  if (!inviati) return;
-  try { D = await richiesta('getDati', []); salvaDati(); render(); } catch (e) {}
-  if (rifiutati.length) toast('Non registrato dal foglio: ' + rifiutati.join(' · '), true);
-  else toast(coda().length ? `Inviati ${inviati} movimenti, altri in attesa` : `Rete tornata: inviati ${inviati} movimenti al foglio`);
-}
-window.addEventListener('online', svuotaCoda);
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') svuotaCoda(); });
-setInterval(svuotaCoda, 60 * 1000);
-function mancaApi() {
-  $('nav').style.display = 'none';
-  $('view').innerHTML = `<div class="card" style="max-width:420px;margin:40px auto"><h3>Collega l'app al foglio</h3>
-    <p class="mut">Apri il link di invito che ti è stato mandato, oppure incolla qui l'indirizzo dello script (finisce con /exec).</p>
-    <input id="apiUrl" placeholder="https://script.google.com/macros/s/…/exec">
-    <button class="b" style="width:100%;margin-top:12px" onclick="store.set('api',$('apiUrl').value.trim());login()">Continua</button></div>`;
-}
-function login() {
-  $('linkFoglio').style.display = 'none'; $('agg').style.display = 'none'; $('nav').style.display = 'none'; $('bannerModo').style.display = 'none';
-  $('view').innerHTML = `<div class="card" style="max-width:360px;margin:40px auto">
-    <h3>Accesso</h3><label>PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password">
-    <button class="b" style="width:100%;margin-top:12px" onclick="entra()">Entra</button>
-    <p class="mut">Il PIN resta salvato su questo dispositivo finché non premi "Esci".</p></div>`;
-  $('pin').onkeydown = e => { if (e.key === 'Enter') entra(); };
-  $('pin').focus();
-}
-async function entra() {
-  store.set('pin', $('pin').value.trim());
-  let u;
-  try { u = await call('accedi'); } catch (e) { return; }   // l'errore è già mostrato
-  S.q = ''; S.cat = '';
-  store.set('utente', u.nome);
-  avvia();
-}
-function esci() { store.del('pin'); store.del('utente'); store.del('dati'); D = null; login(); }
-async function avvia() {
-  // mostro subito gli ultimi dati salvati su questo dispositivo, poi li aggiorno dal foglio
-  try { const c = JSON.parse(store.get('dati') || 'null'); if (c && !D) { D = c; mostra(); } } catch (e) {}
-  segnaCoda();
-  if (coda().length) { await svuotaCoda(); if (coda().length) { if (!D) toast('Senza rete', true); return; } if (D) return mostra(); }
-  try { D = await richiesta('getDati', []); }
-  catch (e) {
-    if (e.rete && D) return toast('Senza rete: vedi gli ultimi dati salvati sul telefono');
-    return call('getDati').then(d => { D = d; salvaDati(); mostra(); }).catch(() => {});
-  }
-  salvaDati();
-  mostra();
-}
-// tema chiaro / scuro: senza scelta segue il telefono, il tasto 🌙/☀️ lo fissa
-function applicaTema() {
-  const t = store.get('tema'), scuro = t ? t === 'scuro' : !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
-  document.documentElement.classList.toggle('dark', scuro);
-  const b = $('tema'); if (b) b.textContent = scuro ? '☀️' : '🌙';
-  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = scuro ? '#16335f' : '#1f5fbf';
-}
-function cambiaTema() { store.set('tema', document.documentElement.classList.contains('dark') ? 'chiaro' : 'scuro'); applicaTema(); }
-async function ricarica() {
-  const b = $('agg'); b.classList.add('gira');
-  try {
-    if (coda().length) { await svuotaCoda(); if (coda().length) return toast('Ancora senza rete: ' + coda().length + ' movimenti in attesa', true); }
-    D = await call('getDati'); salvaDati(); render(); toast('Dati aggiornati dal foglio');
-  }
-  catch (e) {} finally { b.classList.remove('gira'); }
-}
-function mostra() {
-  $('agg').style.display = '';
-  $('linkFoglio').style.display = '';
-  $('linkFoglio').textContent = (store.get('utente') || '') + ' · Esci';
-  $('linkFoglio').onclick = e => { e.preventDefault(); esci(); };
-  render();
-}
-// chiama il server, aggiorna i dati e ridisegna
-// le risposte "leggere" (es. un movimento) aggiornano solo l'articolo cambiato, senza ricaricare tutto
-function applica(r) {
-  if (r && r.aggiornato) { const a = art(r.aggiornato.codice); if (a) { a.mag = r.aggiornato.mag; a.vend = r.aggiornato.vend; } }
-  else D = r;
-}
-async function salva(fn, args, msg, restaAperto) {
-  applica(await call(fn, ...args));
-  if (!restaAperto) chiudi();
-  render(); if (msg) toast(msg);
-}
-function apri(html) { $('mbox').innerHTML = html; $('modal').style.display = 'flex'; $('mbox').scrollTop = 0; }
-function chiudi() { $('modal').style.display = 'none'; }
-$('modal').addEventListener('click', e => { if (e.target.id === 'modal') chiudi(); });
-// barra in basso: la costruisco in base al ruolo (completo: 5 schede, aiutante: 2)
-const SCHEDE = [['inizio', '🏠', 'Inizio'], ['magazzino', '📦', 'Magazzino'], ['ordini', '🚚', 'Ordini'], ['listini', '🏷️', 'Listini'], ['altro', '⚙️', 'Altro']];
-const SCHEDE_SEMPLICI = [['mag', '📦', 'Magazzino'], ['ord', '🚚', 'Ordini'], ['lis', '🏷️', 'Listini']];
-function barra(semplice) {
-  const lista = semplice ? SCHEDE_SEMPLICI : SCHEDE, att = semplice ? S.sv : S.v;
-  $('nav').style.display = '';
-  $('nav').innerHTML = lista.map(([v, i, t]) => `<button data-v="${v}" class="${v === att ? 'on' : ''}"><span class="ni">${i}</span>${t}</button>`).join('');
-}
-$('nav').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  if (vistaSemplice()) S.sv = b.dataset.v; else S.v = b.dataset.v;
-  render(); window.scrollTo(0, 0);
-});
+                    <div class="min-[960px]:hidden">
+                        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white p-2">
+                            <i class="fa-solid fa-bars text-2xl"></i>
+                        </button>
+                    </div>
+                </div>
 
-// guadagno su un prezzo: ricavo €, ricarico (sul costo) e margine (sul prezzo)
-function guadagno(p, costo) {
-  const g = p - costo;
-  return { g, ric: costo ? g / costo * 100 : NaN, mar: p ? g / p * 100 : NaN };
-}
-
-// il proprietario può guardare l'app come la vede l'aiutante (scelta ricordata sul dispositivo)
-const vistaSemplice = () => !!(D && (D.semplice || store.get('vista') === 'semplice'));
-function cambiaModo() {
-  if (!D || D.semplice) return;
-  const s = !vistaSemplice();
-  store.set('vista', s ? 'semplice' : 'completa');
-  chiudi(); render(); window.scrollTo(0, 0);
-  toast(s ? "Versione semplificata (come la vede l'aiutante)" : 'Versione completa');
-}
-// controlli già inviati: l'aiutante li riceve pronti, il proprietario li ricava dai suoi dati
-const controllati = () => D.controllati || (D.controlli || []).map(c => ({ numero: c.numero, data: c.data, utente: c.utente }));
-function render() {
-  const semplice = vistaSemplice(), prova = semplice && !D.semplice;
-  $('bannerModo').style.display = prova ? '' : 'none';
-  if (prova) $('bannerModo').innerHTML = '<span>👁️ Versione semplificata</span><button onclick="cambiaModo()">Torna alla completa</button>';
-  barra(semplice);
-  $('vp').content = 'width=device-width, initial-scale=1' + (semplice ? ', maximum-scale=1, user-scalable=no' : '');
-  document.body.classList.toggle('semp', semplice);
-  if (semplice) return vSemplice();
-  const dl = $('dlart'); if (dl) dl.remove();
-  ({ inizio: vInizio, magazzino: vMagazzino, ordini: vOrdini, listini: vListini, altro: vAltro })[S.v]();
-}
-
-/* ---------- INIZIO: riepilogo (solo app completa) ---------- */
-const COLORE_STATO = { 'In preparazione': ['#fff3c4', '#7a5b00'], 'Spedito': ['#dbe8fb', '#1f5fbf'], 'Parziale': ['#ffe2c2', '#a15c00'], 'Completato': ['#dff3e4', '#1a7f37'], 'Annullato': ['#eceff1', '#78909c'] };
-const TASTO_MODO = `<button class="modo" onclick="cambiaModo()"><span style="font-size:22px">👁️</span><span>Passa alla versione semplificata<small>Vedi e usa l'app come la vede il tuo aiutante</small></span></button>`;
-function vInizio() {
-  const rio = D.riordino || [], n = coda().length;
-  const aperti = D.ordini.filter(o => o.stato !== 'Completato' && o.stato !== 'Annullato');
-  if (!$('dlart')) document.body.insertAdjacentHTML('beforeend', datalist('dlart', D.articoli.slice().sort((x, y) => nomeArt(x).localeCompare(nomeArt(y), 'it')).map(etichetta)));
-  $('view').innerHTML = TASTO_MODO + `<div class="ini">
-    <div class="card"><h3>${n ? '⏳' : '✅'} Movimenti in attesa</h3>
-      ${n ? `<div class="row"><span class="grow">${n} ${n === 1 ? 'movimento salvato' : 'movimenti salvati'} sul telefono, da inviare al foglio.</span><button class="b" onclick="svuotaCoda().then(render)">Invia ora</button></div>`
-        : '<div class="mut">Nessuno: tutto è già nel foglio.</div>'}</div>
-    ${(D.controlli || []).length ? `<div class="card"><h3>📋 Controlli merce dell'aiutante</h3>
-      ${D.controlli.map(c => `<div class="rio click" onclick="S.v='ordini';render();dettOrdine(${js(c.numero)})"><div class="grow"><b>${esc(c.numero)}</b> · ${dataIt(String(c.data).slice(0, 10))}<div style="margin-top:3px">${riassuntoControllo(c)}</div></div><span class="mut">›</span></div>`).join('')}</div>` : ''}
-    <div class="card"><h3>📝 Da riordinare</h3>
-      ${rio.length ? rio.map((r, i) => `<div class="rio"><div class="grow"><b>${esc(r.articolo.replace(/ · [^·]*$/, ''))}</b>${r.qta !== '' ? ` <span class="pill">${qf(r.qta)} pz</span>` : ''}${r.note ? `<div class="mut">${esc(r.note)}</div>` : ''}</div>
-        <button class="x" aria-label="Togli" onclick="togliRiordino(${i})">✕</button></div>`).join('') : '<div class="mut">La lista è vuota. Aggiungi qui sotto quello che vuoi ricordarti di ordinare.</div>'}
-      <div style="display:grid;grid-template-columns:1fr 70px;gap:6px;margin-top:10px">
-        <input id="rA" list="dlart" placeholder="🔍 Articolo (o scrivi tu)"><input id="rQ" inputmode="decimal" placeholder="Qtà">
-      </div>
-      <div style="display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:6px"><input id="rN" placeholder="Nota (facoltativa)"><button class="b" onclick="aggiungiRiordino()">Aggiungi</button></div>
-    </div>
-    <div class="card"><h3>🚚 Ordini in arrivo</h3>
-      ${aperti.length ? aperti.map(o => { const c = COLORE_STATO[o.stato] || ['var(--soft)', 'var(--txt)'], da = o.righe.reduce((t, r) => t + Math.max(0, r.ordinata - r.ricevuta), 0);
-        return `<div class="rio click" onclick="S.v='ordini';render()"><div class="grow"><b>${esc(o.numero)}</b> · ${esc(o.fornitore)}<div class="mut">${o.prevista ? 'previsto ' + dataIt(o.prevista) + ' · ' : ''}${qf(da)} pz da ricevere</div></div>
-          <span class="stato" style="background:${c[0]};color:${c[1]}">${esc(o.stato)}</span></div>`; }).join('') : '<div class="mut">Nessun ordine aperto.</div>'}
-    </div></div>`;
-  $('rA').onkeydown = $('rN').onkeydown = e => { if (e.key === 'Enter') aggiungiRiordino(); };
-}
-async function aggiungiRiordino() {
-  const a = $('rA').value.trim(); if (!a) return toast('Scrivi l\'articolo da riordinare', true);
-  const lista = (D.riordino || []).concat([{ articolo: a, qta: $('rQ').value.trim() === '' ? '' : num($('rQ').value), note: $('rN').value.trim() }]);
-  applica(await call('salvaRiordino', lista)); render(); toast('Aggiunto alla lista');
-}
-async function togliRiordino(i) {
-  const lista = (D.riordino || []).filter((x, j) => j !== i);
-  applica(await call('salvaRiordino', lista)); render(); toast('Tolto dalla lista');
-}
-
-/* ---------- ORDINI IN ARRIVO per l'aiutante: solo da guardare, con le spunte per il controllo ---------- */
-function ordiniSemplici() {
-  const ord = (D.ordini || []).filter(o => o.stato === 'Spedito');
-  $('view').innerHTML = ord.length ? ord.map(o => {
-    const da = o.righe.reduce((t, r) => t + Math.max(0, r.ordinata - r.ricevuta), 0), fatto = controllati().find(c => c.numero === o.numero);
-    return `<div class="card click" onclick="vediOrdine(${js(o.numero)})"><div class="row" style="flex-wrap:nowrap"><b class="grow">${esc(o.numero)} · ${esc(o.fornitore)}</b>
-      ${fatto ? '<span class="stato" style="background:rgba(26,127,55,.14);color:var(--ok)">✅ Controllo inviato</span>' : '<span class="stato" style="background:#dbe8fb;color:#1f5fbf">Spedito</span>'}</div>
-      <div class="mut">${o.prevista ? 'Previsto il ' + dataIt(o.prevista) + ' · ' : ''}${o.righe.length} articoli · ${qf(da)} pz da ricevere</div></div>`;
-  }).join('') : '<div class="card mut">Nessun ordine spedito in arrivo.</div>';
-}
-// stato del controllo sul telefono: { riga: { ok, m, r } } + nota
-const statoCtl = n => { try { return JSON.parse(store.get('ctrl_' + n) || '{}'); } catch (e) { return {}; } };
-function vediOrdine(n) {
-  const o = D.ordini.find(x => x.numero === n); if (!o) return;
-  const st = statoCtl(n), fatto = controllati().find(c => c.numero === n);
-  apri(`<h3>${esc(o.numero)} · ${esc(o.fornitore)}</h3>
-    <div class="mut">Spedito · ordinato il ${dataIt(o.data)}${o.prevista ? ' · previsto il ' + dataIt(o.prevista) : ''}</div>
-    ${fatto ? `<div class="mut" style="color:var(--ok);font-weight:700;margin-top:6px">✅ Controllo già inviato da ${esc(fatto.utente)}. Se lo rimandi, sostituisce quello di prima.</div>` : ''}
-    <div class="row" style="margin-top:10px"><span class="grow mut" id="kConta"></span><button class="b s" onclick="ctlTutto(${js(n)}, true)">Spunta tutto</button></div>
-    ${o.righe.map((r, i) => { const a = art(r.codice), resto = Math.max(0, r.ordinata - r.ricevuta), x = st[i] || {}; if (!resto) return ''; return `
-      <div class="kr" id="kr${i}">
-        <label class="krt"><input type="checkbox" class="spunta kchk" id="kk${i}" ${x.ok ? 'checked' : ''} onchange="ctl(${js(n)}, ${i})">
-          <span class="grow"><b>${esc(a ? nomeArt(a) : r.codice)}</b><span class="mut" style="display:block">Da ricevere: <b>${qf(resto)}</b> (ordinati ${qf(r.ordinata)})</span></span></label>
-        <div class="krq">
-          <div><label>Mancanti</label><div class="kpm"><button class="b meno" onclick="kPasso(${js(n)}, ${i}, 'km', -1, ${resto})">−</button><input id="km${i}" inputmode="numeric" value="${x.m || ''}" placeholder="0" oninput="ctl(${js(n)}, ${i})"><button class="b piu" onclick="kPasso(${js(n)}, ${i}, 'km', 1, ${resto})">+</button></div></div>
-          <div><label>Rotti</label><div class="kpm"><button class="b meno" onclick="kPasso(${js(n)}, ${i}, 'kx', -1, ${resto})">−</button><input id="kx${i}" inputmode="numeric" value="${x.r || ''}" placeholder="0" oninput="ctl(${js(n)}, ${i})"><button class="b piu" onclick="kPasso(${js(n)}, ${i}, 'kx', 1, ${resto})">+</button></div></div>
+            </div>
         </div>
-      </div>`; }).join('')}
-    <label>Nota per Christian (facoltativa)</label><textarea id="kNota" rows="2" oninput="ctl(${js(n)})">${esc(st.nota || '')}</textarea>
-    <p class="mut" id="kRiep"></p>
-    <button class="b" id="kOk" style="width:100%;background:var(--ok)" onclick="inviaControllo(${js(n)})">✅ Conferma controllo merce</button>
-    <button class="b s" style="width:100%;margin-top:8px" onclick="chiudi();render()">Chiudi</button>`);
-  ctlConta(n);
-}
-function ctl(n, i) {
-  const st = statoCtl(n);
-  if (i != null) {
-    const m = num($('km' + i).value), r = num($('kx' + i).value);
-    if ((m || r) && !$('kk' + i).checked) $('kk' + i).checked = true;   // se segno mancanti o rotti, l'articolo è controllato
-    st[i] = { ok: $('kk' + i).checked, m, r };
-  }
-  st.nota = $('kNota') ? $('kNota').value : st.nota;
-  store.set('ctrl_' + n, JSON.stringify(st)); ctlConta(n);
-}
-function kPasso(n, i, campo, d, max) {
-  const el = $(campo + i); const v = Math.min(max, Math.max(0, num(el.value) + d));
-  el.value = v || ''; ctl(n, i);
-}
-function ctlTutto(n, si) { document.querySelectorAll('.kchk').forEach(c => { c.checked = si; ctl(n, +c.id.slice(2)); }); }
-function ctlConta(n) {
-  const tutte = [...document.querySelectorAll('.kchk')], fatte = tutte.filter(c => c.checked);
-  tutte.forEach(c => c.closest('.kr').classList.toggle('ok', c.checked));
-  let m = 0, r = 0; tutte.forEach(c => { const i = c.id.slice(2); m += num($('km' + i).value); r += num($('kx' + i).value); });
-  if ($('kConta')) $('kConta').textContent = `Controllati ${fatte.length} di ${tutte.length}`;
-  if ($('kRiep')) $('kRiep').innerHTML = (fatte.length < tutte.length ? `<b style="color:var(--warn)">${tutte.length - fatte.length} articoli non ancora spuntati.</b> ` : '') +
-    (m || r ? `<b style="color:var(--zero)">Segnalati: ${[m ? m + ' mancanti' : '', r ? r + ' rotti' : ''].filter(Boolean).join(', ')}.</b>` : (fatte.length === tutte.length ? '<b style="color:var(--ok)">Tutto controllato, nessun problema.</b>' : ''));
-}
-async function inviaControllo(n) {
-  const o = D.ordini.find(x => x.numero === n), righe = [];
-  o.righe.forEach((r, i) => { if (!$('kk' + i)) return; righe.push({ riga: i, ok: $('kk' + i).checked, mancanti: num($('km' + i).value), rotti: num($('kx' + i).value) }); });
-  $('kOk').disabled = true;
-  try {
-    const ris = await call('confermaControllo', n, righe, $('kNota').value.trim());
-    D = ris && typeof ris === 'object' ? ris : await call('getDati');   // al proprietario il server risponde solo "fatto"
-    salvaDati(); store.del('ctrl_' + n); chiudi(); render(); toast('Controllo inviato a Christian');
-  } catch (e) { $('kOk').disabled = false; }
-}
 
-/* ---------- SCHERMATA SEMPLICE (ruolo "Semplice") ---------- */
-function vSemplice() {
-  if (!S.sv) S.sv = 'mag';
-  if (S.sv === 'ord') return ordiniSemplici();
-  const ls = D.listini || [];
-  if (!ls.some(l => l.nome === S.sl)) S.sl = ls[0] ? ls[0].nome : '';
-  // nella scheda listini il filtro mostra solo le categorie che hanno prodotti in quel listino
-  const pr = (D.prezzi || {})[S.sl] || {}, usate = new Set(D.articoli.filter(a => pr[a.codice] != null).map(a => a.categoria));
-  const cats = D.categorie.map(c => c.nome).filter(c => S.sv !== 'lis' || usate.has(c));
-  if (S.cat && !cats.includes(S.cat)) S.cat = '';
-  $('view').innerHTML = `
-    ${S.sv === 'lis' ? (ls.length ? `<div class="mut" style="margin:4px 0 6px">Scegli il listino</div><div class="lis">${ls.map(l => { const n = Object.keys((D.prezzi || {})[l.nome] || {}).length;
-      return `<button class="${l.nome === S.sl ? 'on' : ''}" onclick="S.sl=${js(l.nome)};vSemplice()">${l.nome === S.sl ? '✓ ' : ''}${esc(l.nome)}<small>${n} prodotti</small></button>`; }).join('')}</div>` : '<p class="mut">Nessun listino.</p>') : ''}
-    <div class="row">
-      <div class="cerca grow"><input id="q" placeholder="🔍 Cerca articolo" value="${esc(S.q)}"><button class="x" id="qx" aria-label="Cancella" style="${S.q ? '' : 'display:none'}">✕</button></div>
-      <select id="cat" style="width:auto"><option value="">Tutte le categorie</option>${options(cats, S.cat)}</select>
+        <!-- Mobile Nav Menu -->
+        <div id="mobile-menu" class="hidden min-[960px]:hidden glass-nav border-t border-green-500/20 px-4 pt-2 pb-6 space-y-2">
+            <a href="index.html" class="block w-full text-left px-4 py-3 rounded-lg font-semibold text-brandYellow">Home</a>
+            <a href="chi-siamo.html" class="block w-full text-left px-4 py-3 rounded-lg font-semibold text-gray-200 hover:text-brandGreen"><span data-i18n="nav-about">Chi Siamo?</span></a>
+            <a href="schede.html" class="block w-full text-left px-4 py-3 rounded-lg font-semibold text-gray-200 hover:text-brandGreen"><span data-i18n="nav-guides">Schede Allevamento</span></a>
+            <a href="disponibilita.html" class="block w-full text-left px-4 py-3 rounded-lg font-semibold text-gray-200 hover:text-brandGreen"><span data-i18n="nav-available">Disponibilità</span></a>
+            <a href="fiere.html" class="block w-full text-left px-4 py-3 rounded-lg font-semibold text-gray-200 hover:text-brandGreen"><span data-i18n="nav-shows">Programma Fiere</span></a>
+            <a href="contatti.html" class="block w-full text-left px-4 py-3 rounded-lg font-semibold text-gray-200 hover:text-brandGreen"><span data-i18n="nav-contact">Contatti</span></a>
+        </div>
+    </header>
+
+    <!-- CONTAINER CONTENUTO -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+        <!-- ================= PAGE: HOME ================= -->
+        <section id="page-home" class="page-section active active space-y-12">
+            <!-- Hero Section -->
+            <div class="glass-card rounded-3xl p-5 sm:p-8 border border-brandGreen/20 flex flex-col md:flex-row md:items-stretch justify-between gap-5 sm:gap-6">
+                <div class="order-2 md:order-1 flex flex-col gap-4 md:w-3/5 text-left">
+                    
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight" data-i18n="hero-title">
+                        Passione, Etica e <span class="title-green">Selezione</span>
+                    </h1>
+                    <p class="text-gray-200 text-sm sm:text-base lg:text-lg font-normal leading-relaxed" data-i18n="hero-desc">
+                        Specializzati nel settore dei rettili esotici. Focalizzati soprattutto sul genere <span class="text-brandYellow font-semibold">Eublepharis</span>, in particolar modo nella selezione degli <span class="text-brandYellow font-semibold">Eublepharis macularius</span> (Geco leopardino).
+                    </p>
+                    <div class="mt-auto pt-2 flex flex-nowrap gap-3">
+                        <a href="disponibilita.html" class="text-center flex-1 md:flex-none bg-brandGreen hover:bg-green-600 text-black font-extrabold text-sm sm:text-base px-4 sm:px-6 py-3 rounded-xl shadow-lg transition-all transform hover:-translate-y-1">
+                            <span data-i18n="hero-btn-available">Vedi esemplari disponibili</span> <i class="fa-solid fa-arrow-right ml-1 sm:ml-2"></i>
+                        </a>
+                        <a href="schede.html" class="text-center flex-1 md:flex-none border-2 border-brandYellow text-brandYellow hover:bg-brandYellow hover:text-black font-extrabold text-sm sm:text-base px-4 sm:px-6 py-3 rounded-xl transition-all">
+                            <span data-i18n="hero-btn-guides">Schede guida</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Logo Hero: badge EST. 2018 in alto (allineato al titolo), logo, e icone social allineate ai pulsanti -->
+                <div class="order-1 md:order-2 md:w-2/5 flex flex-col items-center justify-between gap-4">
+        <!-- Corona di Alloro Dorata 2018 (centrata sopra il logo) -->
+        <div class="inline-flex items-center gap-3 bg-black/60 px-4 sm:px-5 py-2 rounded-full border border-gold/40 text-gold shadow-lg shadow-yellow-900/20">
+            <svg class="w-7 h-7 fill-current text-gold laurel-glow" viewBox="0 0 24 24">
+                <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M6.5,6.7C7.3,7.5 7.8,8.6 8,9.8C7.1,9.6 6.3,9 5.8,8.2C5.3,7.4 5.2,6.4 5.5,5.5C5.8,5.9 6.1,6.3 6.5,6.7M17.5,6.7C17.9,6.3 18.2,5.9 18.5,5.5C18.8,6.4 18.7,7.4 18.2,8.2C17.7,9 16.9,9.6 16,9.8C16.2,8.6 16.7,7.5 17.5,6.7M5.1,11.2C5.9,11.6 6.9,11.6 7.7,11.2C7.3,12.3 6.4,13.2 5.3,13.6C4.4,13.9 3.4,13.6 2.7,12.9C3.4,12.1 4.2,11.5 5.1,11.2M18.9,11.2C19.8,11.5 20.6,12.1 21.3,12.9C20.6,13.6 19.6,13.9 18.7,13.6C17.6,13.2 16.7,12.3 16.3,11.2C17.1,11.6 18.1,11.6 18.9,11.2M7.2,15.6C8.1,15.4 9,14.8 9.5,14C9.7,15.2 9.4,16.4 8.7,17.4C8,18.2 6.9,18.7 5.9,18.6C6.1,17.5 6.6,16.5 7.2,15.6M16.8,15.6C17.4,16.5 17.9,17.5 18.1,18.6C17.1,18.7 16,18.2 15.3,17.4C14.6,16.4 14.3,15.2 14.5,14C15,14.8 15.9,15.4 16.8,15.6Z"/>
+            </svg>
+            <span class="font-extrabold text-sm sm:text-base tracking-widest text-gold uppercase">EST. 2018</span>
+            <svg class="w-7 h-7 fill-current text-gold laurel-glow transform scale-x-[-1]" viewBox="0 0 24 24">
+                <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M6.5,6.7C7.3,7.5 7.8,8.6 8,9.8C7.1,9.6 6.3,9 5.8,8.2C5.3,7.4 5.2,6.4 5.5,5.5C5.8,5.9 6.1,6.3 6.5,6.7M17.5,6.7C17.9,6.3 18.2,5.9 18.5,5.5C18.8,6.4 18.7,7.4 18.2,8.2C17.7,9 16.9,9.6 16,9.8C16.2,8.6 16.7,7.5 17.5,6.7M5.1,11.2C5.9,11.6 6.9,11.6 7.7,11.2C7.3,12.3 6.4,13.2 5.3,13.6C4.4,13.9 3.4,13.6 2.7,12.9C3.4,12.1 4.2,11.5 5.1,11.2M18.9,11.2C19.8,11.5 20.6,12.1 21.3,12.9C20.6,13.6 19.6,13.9 18.7,13.6C17.6,13.2 16.7,12.3 16.3,11.2C17.1,11.6 18.1,11.6 18.9,11.2M7.2,15.6C8.1,15.4 9,14.8 9.5,14C9.7,15.2 9.4,16.4 8.7,17.4C8,18.2 6.9,18.7 5.9,18.6C6.1,17.5 6.6,16.5 7.2,15.6M16.8,15.6C17.4,16.5 17.9,17.5 18.1,18.6C17.1,18.7 16,18.2 15.3,17.4C14.6,16.4 14.3,15.2 14.5,14C15,14.8 15.9,15.4 16.8,15.6Z"/>
+            </svg>
+        </div>
+
+                    <div class="glass-card p-4 rounded-3xl border border-brandGreen/30 shadow-2xl">
+                        <img src="logochrisgeckos1.png" alt="ChrisGeckos Emblem" class="w-52 sm:w-64 md:w-52 lg:w-72 xl:w-80 max-w-full h-auto object-contain" onerror="this.src='https://placehold.co/300x300/06150b/22c55e?text=CHRISGECKOS'">
+                    </div>
+
+                    <div class="w-full pt-2 flex flex-nowrap items-center justify-center gap-4 min-h-[3.5rem]">
+                        <span class="text-gray-300 font-bold text-sm sm:text-base" data-i18n="follow-us">Seguici su:</span>
+                        <a href="https://www.instagram.com/chrisgeckos/" target="_blank" rel="noopener" title="Instagram @chrisgeckos" aria-label="Instagram" class="w-11 h-11 rounded-full border border-pink-500/50 flex items-center justify-center text-2xl text-pink-500 hover:bg-pink-500 hover:text-black transition-all"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/chrisgeckos" target="_blank" rel="noopener" title="Facebook @chrisgeckos" aria-label="Facebook" class="w-11 h-11 rounded-full border border-blue-500/50 flex items-center justify-center text-2xl text-blue-500 hover:bg-blue-500 hover:text-black transition-all"><i class="fa-brands fa-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass-card p-5 sm:p-6 rounded-2xl border-l-4 border-l-brandGreen">
+                    <div class="flex items-center gap-4 mb-3">
+                        <div class="w-12 h-12 shrink-0 bg-brandGreen/20 rounded-xl flex items-center justify-center text-brandGreen text-xl">
+                            <i class="fa-solid fa-dna"></i>
+                        </div>
+                        <h3 class="text-xl font-bold title-yellow" data-i18n="feat-1-title">Linee Selettive</h3>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed" data-i18n="feat-1-desc">Linee genetiche tracciate e selezionate negli anni.</p>
+                </div>
+
+                <div class="glass-card p-5 sm:p-6 rounded-2xl border-l-4 border-l-brandYellow">
+                    <div class="flex items-center gap-4 mb-3">
+                        <div class="w-12 h-12 shrink-0 bg-brandYellow/20 rounded-xl flex items-center justify-center text-brandYellow text-xl">
+                            <i class="fa-solid fa-hand-holding-heart"></i>
+                        </div>
+                        <h3 class="text-xl font-bold title-green" data-i18n="feat-2-title">Supporto e Etica</h3>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed" data-i18n="feat-2-desc">Formazione completa e personalizzata pre e post-cessione per garantire la salute ottimale dell'animale.</p>
+                </div>
+
+                <div class="glass-card p-5 sm:p-6 rounded-2xl border-l-4 border-l-brandGreen">
+                    <div class="flex items-center gap-4 mb-3">
+                        <div class="w-12 h-12 shrink-0 bg-brandGreen/20 rounded-xl flex items-center justify-center text-brandGreen text-xl">
+                            <i class="fa-solid fa-truck-fast"></i>
+                        </div>
+                        <h3 class="text-xl font-bold title-yellow" data-i18n="feat-3-title">Consegne e Ritiri</h3>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed" data-i18n="feat-3-desc">Offriamo varie soluzioni tra cui il ritiro direttamente in allevamento o presso le <a href="fiere.html" class="text-brandYellow underline hover:text-brandGreen font-semibold whitespace-nowrap inline-block align-baseline">fiere di settore</a> a cui partecipiamo. <span data-i18n="feat-3-transport">È possibile trovare soluzioni per eventuali trasporti</span>.</p>
+                </div>
+            </div>
+
+            <!-- La nostra storia (breve presentazione con link alla pagina Chi siamo) -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border border-brandGreen/20 flex flex-col md:flex-row items-center gap-6 md:gap-10">
+                <div class="md:w-2/3 space-y-4 text-gray-200 text-sm sm:text-base leading-relaxed">
+                    <p data-i18n="story-p1">Da un'avventura inizia nel 2018, con il nostro allevamento mettiamo a disposizione, oltre ai nostri animali, tutte le competenze e esperienze acquisite nel corso degli anni.</p>
+                    <p data-i18n="story-p2">La nostra etica è basata sull'attenzione al benessere animale e sul contatto umano verso chi ci sta di fronte.</p>
+                    <p data-i18n="story-p3">ChrisGeckos negli anni ha basato i suoi principi sull'onestà e la disponibilità al supporto verso il cliente finale, grazie a questo, siamo riusciti a crescere e andare avanti nel tempo rafforzando la nostra struttura con ampliamenti e innovazioni.</p>
+                    <p data-i18n="story-p4">Nel corso del tempo anche a distanza di anni, grazie a questa nostra metodologia, continuiamo a restare in contatto con molte persone, a volte riuscendo anche a instaurare bellissimi legami di amicizia legati da questa passione.</p>
+                    <a href="chi-siamo.html" class="inline-flex items-center gap-2 font-bold text-white hover:underline">
+                        <span data-i18n="story-more">continua... <span class="text-brandYellow">La nostra storia</span></span> <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+                <div class="md:w-1/3 flex justify-center">
+                    <img src="geco-home.webp" fetchpriority="high" width="900" height="517" decoding="async" alt="Geco leopardino su una mano" class="w-full max-w-xs md:max-w-none h-auto drop-shadow-2xl">
+                </div>
+            </div>
+
+            <!-- Sezione: Link e Risorse Utili -->
+            <div class="glass-card rounded-3xl p-8 sm:p-10 border border-brandGreen/20 space-y-8">
+                <div class="text-center max-w-2xl mx-auto space-y-2">
+                    <h2 class="text-2xl sm:text-4xl font-black title-green" data-i18n="resources-title">Link e Risorse Utili</h2>
+                    <p class="text-gray-300 text-sm sm:text-base" data-i18n="resources-subtitle">Approfondimenti, guide genetiche e associazioni di riferimento per gli appassionati di gechi e rettili.</p>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-8 items-stretch">
+                    
+                    <!-- Macro Card: Italian Gekko Association (Occupa 2 Colonne) -->
+                    <div class="lg:col-span-2 glass-card p-6 sm:p-8 rounded-3xl border border-brandGreen/40 bg-black/40 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <!-- Header IGA con Logo -->
+                            <div class="flex flex-col sm:flex-row items-center gap-6 border-b border-white/10 pb-6">
+                                <div class="bg-white p-3 rounded-2xl shadow-lg border border-brandGreen/30 flex items-center justify-center">
+                                    <img src="logo_IG.png" alt="Italian Gekko Association Logo" class="h-16 sm:h-20 w-auto object-contain" onerror="this.src='https://placehold.co/120x60/ffffff/000000?text=IGA+Logo'">
+                                </div>
+                                <div class="text-center sm:text-left space-y-1">
+                                    <h3 class="text-2xl font-black title-green">Italian Gekko Association</h3>
+                                    <p class="text-gray-300 text-sm" data-i18n="iga-main-desc">L'associazione nazionale di riferimento per la tutela, lo studio e la divulgazione del mondo dei gechi in Italia.</p>
+                                </div>
+                            </div>
+
+                            <!-- Griglia Servizi IGA -->
+                            <div class="grid sm:grid-cols-2 gap-4 pt-2">
+                                <!-- Sito Ufficiale IGA -->
+                                <a href="https://italiangekko.net/ig/" target="_blank" class="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-brandGreen hover:bg-white/10 transition-all flex items-center justify-between group">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 bg-brandGreen/20 rounded-lg flex items-center justify-center text-brandGreen">
+                                            <i class="fa-solid fa-globe"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold text-white text-sm group-hover:text-brandGreen transition-all" data-i18n="iga-site-title">Sito Ufficiale</h4>
+                                            <p class="text-gray-400 text-xs" data-i18n="iga-site-sub">Home dell'Associazione</p>
+                                        </div>
+                                    </div>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-xs text-gray-400 group-hover:text-brandGreen"></i>
+                                </a>
+
+                                <!-- Tesseramento IGA -->
+                                <a href="https://italiangekko.net/ig/ig-association/tesseramento-associazione" target="_blank" class="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-brandYellow hover:bg-white/10 transition-all flex items-center justify-between group">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 bg-brandYellow/20 rounded-lg flex items-center justify-center text-brandYellow">
+                                            <i class="fa-solid fa-id-card"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold text-white text-sm group-hover:text-brandYellow transition-all" data-i18n="iga-member-title">Tesseramento Socio</h4>
+                                            <p class="text-gray-400 text-xs" data-i18n="iga-member-sub">Unisciti all'associazione</p>
+                                        </div>
+                                    </div>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-xs text-gray-400 group-hover:text-brandYellow"></i>
+                                </a>
+
+                                <!-- Elenco Veterinari -->
+                                <a href="https://italiangekko.net/ig/risorse/articoli-veterinari/elenco-veterinari" target="_blank" class="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-brandGreen hover:bg-white/10 transition-all flex items-center justify-between group">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 bg-brandGreen/20 rounded-lg flex items-center justify-center text-brandGreen">
+                                            <i class="fa-solid fa-user-doctor"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold text-white text-sm group-hover:text-brandGreen transition-all" data-i18n="iga-vet-title">Elenco Veterinari</h4>
+                                            <p class="text-gray-400 text-xs" data-i18n="iga-vet-sub">Medici esperti nel territorio</p>
+                                        </div>
+                                    </div>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-xs text-gray-400 group-hover:text-brandGreen"></i>
+                                </a>
+
+                                <!-- Donazione 5x1000 -->
+                                <a href="https://italiangekko.net/ig/ig-association/5x1000" target="_blank" class="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-brandYellow hover:bg-white/10 transition-all flex items-center justify-between group">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 bg-brandYellow/20 rounded-lg flex items-center justify-center text-brandYellow">
+                                            <i class="fa-solid fa-hand-holding-heart"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold text-white text-sm group-hover:text-brandYellow transition-all" data-i18n="iga-5x1000-title">Donazione 5x1000</h4>
+                                            <p class="text-gray-400 text-xs" data-i18n="iga-5x1000-sub">Sostieni i progetti IGA</p>
+                                        </div>
+                                    </div>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-xs text-gray-400 group-hover:text-brandYellow"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Indipendente: Planet Morph (compatta) -->
+                    <a href="https://planetmorph.net/" target="_blank" class="glass-card p-5 rounded-3xl border border-brandYellow/30 bg-black/40 hover:border-brandYellow transition-all group flex flex-col gap-3 lg:self-start">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 shrink-0 bg-brandYellow/20 rounded-xl flex items-center justify-center text-brandYellow text-xl group-hover:bg-brandYellow group-hover:text-black transition-all">
+                                <i class="fa-solid fa-dna"></i>
+                            </div>
+                            <h3 class="text-xl font-black text-white group-hover:text-brandYellow transition-all" data-i18n="res-1-title">Planet Morph</h3>
+                        </div>
+                        <p class="text-gray-300 text-sm leading-relaxed" data-i18n="res-1-desc">La guida di riferimento completa e dettagliata alla genetica e ai morph del geco leopardino (Eublepharis macularius).</p>
+                        <div class="flex items-center gap-2 text-sm font-bold text-brandYellow group-hover:underline">
+                            <span data-i18n="visit-site">Esplora la guida ai Morph</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="glass-nav mt-auto border-t border-brandGreen/20 py-8">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+            <div class="flex items-center justify-center gap-3">
+                <img src="logochrisgeckos1.png" alt="ChrisGeckos Footer Logo" class="h-8 w-auto object-contain" onerror="this.src='https://placehold.co/100x35/06150b/22c55e?text=CHRISGECKOS'">
+                <span class="text-xl font-black title-green">CHRIS<span class="title-yellow">GECKOS</span></span>
+            </div>
+            <p class="text-xs text-gray-400" data-i18n="footer-copy">© 2018 - 2026 ChrisGeckos. Tutti i diritti riservati. Allevamento Rettili Treviso.</p>
+            
+            <!-- Collegamenti Social Inferiori -->
+            <div class="flex items-center gap-4 text-xl">
+                <a href="https://www.instagram.com/chrisgeckos/" target="_blank" class="text-gray-400 hover:text-pink-500 transition-all" title="Instagram @chrisgeckos"><i class="fa-brands fa-instagram text-pink-500"></i></a>
+                <a href="https://www.facebook.com/chrisgeckos" target="_blank" class="text-gray-400 hover:text-blue-500 transition-all" title="Facebook @chrisgeckos"><i class="fa-brands fa-facebook text-blue-500"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toast" class="fixed bottom-5 right-5 hidden glass-card border border-brandGreen text-white px-6 py-4 rounded-xl shadow-2xl z-50 flex items-center gap-3">
+        <i class="fa-solid fa-circle-check text-brandGreen text-xl"></i>
+        <span id="toast-message" class="text-sm font-semibold"></span>
     </div>
-    <div id="lista"></div>`;
-  const ag = () => S.sv === 'lis' ? listaListino() : listaSemplice();
-  $('q').oninput = e => { S.q = e.target.value; $('qx').style.display = S.q ? '' : 'none'; ag(); };
-  $('qx').onclick = () => { S.q = ''; $('q').value = ''; $('qx').style.display = 'none'; ag(); $('q').focus(); };
-  $('cat').onchange = e => { S.cat = e.target.value; ag(); };
-  ag();
-}
-function listaListino() {
-  const q = S.q.toLowerCase(), pr = (D.prezzi || {})[S.sl] || {};
-  const items = D.articoli.filter(a => pr[a.codice] != null && (!S.cat || a.categoria === S.cat) && (!q || (nomeArt(a) + ' ' + a.codice).toLowerCase().includes(q)));
-  const ordine = D.categorie.map(c => c.nome);
-  const cats = [...new Set(items.map(a => a.categoria || 'Senza categoria'))].sort((x, y) => (ordine.indexOf(x) + 1 || 999) - (ordine.indexOf(y) + 1 || 999));
-  $('lista').innerHTML = !items.length ? '<p class="mut">Nessun prodotto in questo listino.</p>' : cats.map(c => `<h2 class="catR">${esc(c)}</h2>` +
-    items.filter(a => (a.categoria || 'Senza categoria') === c).map(a => `
-    <div class="card row" style="flex-wrap:nowrap">${foto(a)}
-      <div class="grow"><b>${esc(nomeArt(a))}</b></div>
-      <b style="font-size:18px;white-space:nowrap">${eur(pr[a.codice])}</b>
-    </div>`).join('')).join('');
-}
-function listaSemplice() {
-  const q = S.q.toLowerCase();
-  const items = D.articoli.filter(a => (!S.cat || a.categoria === S.cat) && (!q || (nomeArt(a) + ' ' + a.codice).toLowerCase().includes(q)));
-  const ordine = D.categorie.map(c => c.nome);
-  const cats = [...new Set(items.map(a => a.categoria || 'Senza categoria'))].sort((x, y) => (ordine.indexOf(x) + 1 || 999) - (ordine.indexOf(y) + 1 || 999));
-  $('lista').innerHTML = !items.length ? '<p class="mut">Nessun articolo.</p>' : cats.map(c => `<h2 class="catR">${esc(c)}</h2>` +
-    items.filter(a => (a.categoria || 'Senza categoria') === c).map(a => { const i = D.articoli.indexOf(a), aperto = S.aperto === a.codice; return `
-    <div class="card art ${aperto ? 'on' : ''}">
-      <div class="riga" onclick="apriArt(${i})">${foto(a)}
-        <div class="grow"><b>${esc(nomeArt(a))}</b><div class="mut">${esc(a.codice)}</div></div>
-        <div class="num ${livello(a, 'mag')}" onclick="event.stopPropagation();modifica(${i},'mag')"><small>Magazzino</small><b>${qf(a.mag)}</b></div>
-        <div class="num ${livello(a, 'vend')}" onclick="event.stopPropagation();modifica(${i},'vend')"><small>In vendita</small><b>${qf(a.vend)}</b></div>
-      </div>
-      ${aperto ? `<div class="az" id="p${i}">
-        <div class="azr"><button class="b meno" onclick="passo(${i},-1)">−</button><input id="q${i}" value="1" inputmode="numeric"><button class="b piu" onclick="passo(${i},1)">+</button>
-          <button class="b" onclick="sposta(${i},'Porto via')">→ Vendita</button><button class="b s" onclick="sposta(${i},'Rientro')">← Rientro</button></div>
-      </div>` : ''}
-    </div>`; }).join('')).join('');
-}
-// foto prodotti: arrivano dal server come { codice: id file Drive }; senza foto (o se non si carica) mostro un'icona della categoria
-const ICONE = [[/termo|regol/, '🌡️'], [/lamp|luce|uv/, '💡'], [/nebul/, '💧'], [/tappet|cavett|riscald/, '🔥'], [/misur|timer|igro/, '📏'],
-  [/ciotol/, '🥣'], [/tan|rifug|resin/, '🪨'], [/pinz/, '🥢'], [/substr|cocco/, '🌴'], [/integr|calci|vitam/, '💊']];
-function icona(a) { const t = ((a.categoria || '') + ' ' + a.nome).toLowerCase(); const x = ICONE.find(([r]) => r.test(t)); return x ? x[1] : '📦'; }
-function foto(a) {
-  const id = (D.foto || {})[a.codice], ic = icona(a);
-  if (!id) return `<div class="foto">${ic}</div>`;
-  return `<div class="foto"><img loading="lazy" alt="" src="https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w200" onerror="this.parentNode.textContent='${ic}'"></div>`;
-}
-// colori sulle quantità: rosso a zero, arancione alla scorta minima o sotto (solo magazzino)
-function livello(a, campo) {
-  const v = a[campo] || 0;
-  if (v <= 0) return 'zero';
-  if (campo === 'mag' && a.min && v <= a.min) return 'basso';
-  return '';
-}
-function modifica(i, campo) { correggi(i, campo); }
-function apriArt(i) { const c = D.articoli[i].codice; S.aperto = S.aperto === c ? '' : c; listaSemplice(); }
-function passo(i, d) { const el = $('q' + i); el.value = Math.max(1, num(el.value) + d); }
-async function sposta(i, tipo) {
-  const a = D.articoli[i], q = num($('q' + i).value);
-  const da = tipo === 'Porto via' ? a.mag : a.vend;
-  if (!(q > 0) || q > da) return toast(tipo === 'Porto via' ? `In magazzino ci sono solo ${qf(a.mag)}` : `In vendita ci sono solo ${qf(a.vend)}`, true);
-  // aggiorno subito lo schermo, poi confermo col foglio; se il foglio rifiuta torno ai numeri giusti
-  const prima = { mag: a.mag, vend: a.vend };
-  if (tipo === 'Porto via') { a.mag -= q; a.vend += q; } else { a.mag += q; a.vend -= q; }
-  listaSemplice();
-  let esito;
-  try { esito = await movimentoSicuro([tipo, a.codice, q, '', ''], true); }
-  catch (e) { Object.assign(a, prima); }
-  listaSemplice();
-  if (esito === 'ok') toast(tipo === 'Porto via' ? `${qf(q)} ${nomeArt(a)} portati in vendita` : `${qf(q)} ${nomeArt(a)} rientrati in magazzino`);
-}
-// correzione in una finestra a parte, ben diversa dai tasti Vendita / Rientro
-function correggi(i, campo) {
-  const a = D.articoli[i], mag = campo === 'mag';
-  chiudiPopup();
-  const f = document.createElement('div');
-  f.id = 'popup'; f.className = 'pop';
-  f.onclick = e => { if (e.target === f) chiudiPopup(); };
-  f.innerHTML = `<div class="popc">
-    <div class="poph">✏️ Correggi ${mag ? 'MAGAZZINO' : 'IN VENDITA'}</div>
-    <div style="padding:14px">
-      <b>${esc(nomeArt(a))}</b><div class="mut">${esc(a.codice)} · ora: ${qf(a[campo])}</div>
-      <div class="mut" style="margin:12px 0 6px">Scrivi la quantità contata ${mag ? 'in magazzino' : 'in vendita'}: sostituisce quella attuale.</div>
-      <div class="popq"><button class="b meno" onclick="$('cx').value=Math.max(0,num($('cx').value)-1)">−</button><input id="cx" value="${a[campo]}" inputmode="numeric"><button class="b piu" onclick="$('cx').value=num($('cx').value)+1">+</button></div>
-      <div class="due" style="margin-top:14px"><button class="b s" onclick="chiudiPopup()">Annulla</button><button class="b" onclick="salvaCorrezione(${i},'${campo}')">Salva</button></div>
-    </div></div>`;
-  document.body.appendChild(f);
-  $('cx').onkeydown = e => { if (e.key === 'Enter') salvaCorrezione(i, campo); };
-  $('cx').focus(); $('cx').select();
-}
-function chiudiPopup() { const f = $('popup'); if (f) f.remove(); }
-async function salvaCorrezione(i, campo) {
-  const a = D.articoli[i], v = num($('cx').value), prima = a[campo];
-  if (!(v >= 0) || $('cx').value.trim() === '') return toast('Quantità non valida', true);
-  chiudiPopup();
-  a[campo] = v; listaSemplice();
-  let esito;
-  try { esito = await movimentoSicuro([campo === 'mag' ? 'Inventario' : 'Correggi in vendita', a.codice, v, '', ''], true); }
-  catch (e) { a[campo] = prima; }
-  listaSemplice();
-  if (esito === 'ok') toast(`${campo === 'mag' ? 'Magazzino' : 'In vendita'} ${nomeArt(a)}: ${qf(v)}`);
-}
 
-/* ---------- MAGAZZINO ---------- */
-function vMagazzino() {
-  $('view').innerHTML = `
-    <div class="row">
-      <input class="grow" id="q" placeholder="🔍 Cerca nome, variante o codice" value="${esc(S.q)}">
-      <select id="cat" style="width:auto"><option value="">Tutte le categorie</option>${options(D.categorie.map(c => c.nome), S.cat)}</select>
-      <button class="b" onclick="formArticolo()">+ Articolo</button>
-    </div>
-    <div id="lista"></div>`;
-  $('q').oninput = e => { S.q = e.target.value; lista(); };
-  $('cat').onchange = e => { S.cat = e.target.value; lista(); };
-  lista();
-}
-function lista() {
-  const q = S.q.toLowerCase();
-  const items = D.articoli.filter(a => (!S.cat || a.categoria === S.cat) && (!q || (nomeArt(a) + ' ' + a.codice).toLowerCase().includes(q)));
-  const ordine = D.categorie.map(c => c.nome);
-  const cats = [...new Set(items.map(a => a.categoria || 'Senza categoria'))].sort((x, y) => (ordine.indexOf(x) + 1 || 999) - (ordine.indexOf(y) + 1 || 999));
-  const base = D.listini[0] ? D.listini[0].nome : '';
-  $('lista').innerHTML = !items.length ? '<p class="mut">Nessun articolo.</p>' : cats.map(c => `
-    <h2>${esc(c)}</h2>` + items.filter(a => (a.categoria || 'Senza categoria') === c).map(a => `
-    <div class="card click" onclick="dettaglio(${js(a.codice)})"><div style="display:flex;gap:10px;align-items:flex-start">${foto(a)}<div style="flex:1;min-width:0">
-      <div class="row"><b class="grow">${esc(nomeArt(a))}</b><span class="mut">${esc(a.codice)}</span></div>
-      <div>
-        <span class="pill ${livello(a, 'mag') === 'zero' ? 'zero' : livello(a, 'mag') === 'basso' ? 'low' : ''}">Magazzino ${qf(a.mag)}</span>
-        <span class="pill ${livello(a, 'vend')}">In vendita ${qf(a.vend)}</span>
-        ${a.arrivo ? `<span class="pill in">In arrivo ${qf(a.arrivo)}</span>` : ''}
-      </div>
-      <div class="mut" style="margin-top:6px">Costo ${a.costo ? eur(a.costo) : '<b style="color:var(--err)">mancante</b>'}${D.listini.map(l => { const p = prezzo(l.nome, a.codice).prezzo; return ` · ${esc(l.nome)} ${p != null ? eur(p) : '–'}`; }).join('')}</div>
-    </div></div></div>`).join('')).join('');
-}
-
-function dettaglio(codice) {
-  const a = art(codice);
-  apri(`
-    <div class="row"><h3 class="grow">${esc(nomeArt(a))}</h3><button class="b s" onclick="formArticolo(${js(a.codice)})">Modifica</button></div>
-    <div class="mut">${esc(a.codice)} · ${esc(a.categoria)} · ${esc(a.um)}${a.unita > 1 ? ' × ' + qf(a.unita) : ''}</div>
-    <h2>Quantità</h2>
-    <table>
-      <tr><td>In magazzino</td><td class="n"><b>${qf(a.mag)}</b> ${a.min && a.mag <= a.min ? '<span class="pill low">sotto scorta</span>' : ''}</td></tr>
-      <tr><td>Portati in vendita</td><td class="n">${qf(a.vend)}</td></tr>
-      <tr><td>Totale (magazzino + vendita)</td><td class="n"><b>${qf(a.mag + a.vend)}</b></td></tr>
-      <tr><td>In arrivo da ordini</td><td class="n">${qf(a.arrivo)}</td></tr>
-      <tr><td>Totale con ordini in arrivo</td><td class="n">${qf(a.mag + a.vend + a.arrivo)}</td></tr>
-    </table>
-    <h2>Prezzi e guadagno</h2>
-    <table>
-      <tr><th></th><th class="n">Prezzo</th><th class="n">Ricavo</th><th class="n">Ricarico</th><th class="n">Margine</th></tr>
-      <tr><td>Costo acquisto</td><td class="n">${a.costo ? eur(a.costo) : '–'}</td><td></td><td></td><td></td></tr>
-      ${D.listini.map(l => { const p = prezzo(l.nome, a.codice); if (p.prezzo == null) return `<tr><td>${esc(l.nome)}</td><td class="n mut">non impostato</td><td></td><td></td><td></td></tr>`;
-        const g = guadagno(p.prezzo, a.costo); return `<tr><td>${esc(l.nome)}${p.collegato ? `<div class="mut">= ${esc(l.collegato)}</div>` : ''}</td><td class="n"><b>${eur(p.prezzo)}</b></td><td class="n">${eur(g.g)}</td><td class="n">${pct(g.ric)}</td><td class="n">${pct(g.mar)}</td></tr>`; }).join('')}
-    </table>
-    <p class="mut">Ricarico = ricavo diviso costo. Margine = ricavo diviso prezzo.</p>
-    <h2>Registra movimento</h2>
-    <div class="grid">
-      <div><label>Tipo</label><select id="mt">${options(TIPI, 'Porto via')}</select></div>
-      <div><label id="mql">Quantità</label><input id="mq" inputmode="decimal" placeholder="0"></div>
-    </div>
-    <label>Cliente / note (facoltativo)</label>
-    <div class="grid"><input id="mc" list="dlc" placeholder="Cliente">${datalist('dlc', D.clienti.map(c => c.nome))}<input id="mn" placeholder="Note"></div>
-    <p class="mut" id="mh"></p>
-    <button class="b" style="width:100%" onclick="registra(${js(a.codice)})">Registra</button>
-    <h2>Ultimi movimenti</h2><div id="mov"><button class="b s" onclick="movimenti(${js(a.codice)})">Mostra</button></div>
-  `);
-  const help = {
-    'Porto via': 'Toglie dal magazzino e aggiunge a "in vendita".', 'Rientro': 'Riporta in magazzino quello che non hai venduto.',
-    'Venduto': 'Scala da quanto hai portato in vendita.', 'Venduto da magazzino': 'Scala direttamente dal magazzino.',
-    'Carico': 'Aggiunge al magazzino merce arrivata senza ordine.', 'Scarico': 'Toglie dal magazzino (rotture, uso interno).',
-    'Inventario': 'Scrivi la quantità contata: diventa la nuova giacenza di magazzino.',
-    'Correggi in vendita': 'Scrivi la quantità contata in vendita: sostituisce quella attuale.'
-  };
-  const upd = () => { $('mh').textContent = help[$('mt').value]; $('mql').textContent = /Inventario|Correggi/.test($('mt').value) ? 'Quantità contata' : 'Quantità'; };
-  $('mt').onchange = upd; upd();
-}
-async function registra(codice) {
-  let esito;
-  try { esito = await movimentoSicuro([$('mt').value, codice, num($('mq').value), $('mc').value, $('mn').value], false); }
-  catch (e) { return; }   // errore già mostrato, la finestra resta aperta
-  chiudi(); render();
-  if (esito === 'ok') toast('Movimento registrato');
-}
-async function movimenti(codice) {
-  const m = await call('getMovimenti', codice);
-  $('mov').innerHTML = !m.length ? '<p class="mut">Nessun movimento.</p>' : `<table>${m.map(x => `
-    <tr><td class="mut">${dataIt(x.data)}</td><td>${esc(x.tipo)}<div class="mut">${esc([x.chi, x.rif, x.note].filter(Boolean).join(' · '))}</div></td><td class="n">${qf(x.qta)}</td></tr>`).join('')}</table>`;
-}
-
-let codiceForm = null;
-function formArticolo(codice) {
-  codiceForm = codice || null;
-  const a = codice ? art(codice) : { codice: '', nome: '', varianti: '', categoria: S.cat, um: 'Pz', unita: 1, costo: '', min: 0, note: '' };
-  apri(`
-    <h3>${codice ? 'Modifica articolo' : 'Nuovo articolo'}</h3>
-    <div class="grid">
-      <div><label>Nome *</label><input id="fNome" value="${esc(a.nome)}"></div>
-      <div><label>Variante</label><input id="fVar" value="${esc(a.varianti)}" placeholder="es. 25w, XL, curva"></div>
-      <div><label>Categoria</label><input id="fCat" list="dlcat" value="${esc(a.categoria)}">${datalist('dlcat', D.categorie.map(c => c.nome))}</div>
-      <div><label>Codice</label><input id="fCod" value="${esc(a.codice)}" ${codice ? 'readonly' : 'placeholder="es. LAM-S25 (vuoto = automatico)"'}></div>
-      <div><label>UM</label><input id="fUm" value="${esc(a.um)}"></div>
-      <div><label>Unità per confezione</label><input id="fUn" inputmode="decimal" value="${esc(a.unita)}"></div>
-      <div><label>Costo acquisto € (cad.)</label><input id="fCosto" inputmode="decimal" value="${esc(a.costo === '' ? '' : Math.round(a.costo * 100) / 100)}"></div>
-      <div><label>Scorta minima</label><input id="fMin" inputmode="decimal" value="${esc(a.min || '')}"></div>
-      ${codice ? '' : '<div><label>Giacenza iniziale</label><input id="fMag" inputmode="decimal" value="0"></div>'}
-    </div>
-    <h2>Prezzi</h2>
-    <p class="mut">Scrivi il prezzo oppure il ricarico %: l'altro si calcola dal costo. Lascia vuoto se l'articolo non è in quel listino.</p>
-    ${D.listini.map((l, i) => { const p = codice ? prezzo(l.nome, codice) : {}; const val = p.prezzo != null && !p.collegato ? p.prezzo : '';
-      return `<div class="grid" style="grid-template-columns:1fr 1fr 1fr;align-items:end">
-        <div><b>${esc(l.nome)}</b>${l.collegato ? `<div class="mut">vuoto = come ${esc(l.collegato)}</div>` : ''}</div>
-        <div><label>Prezzo €</label><input id="fP${i}" inputmode="decimal" value="${esc(val)}" placeholder="${p.collegato && p.prezzo != null ? esc(p.prezzo) : ''}"></div>
-        <div><label>Ricarico %</label><input id="fR${i}" inputmode="decimal"></div></div>`; }).join('')}
-    <label>Note</label><input id="fNote" value="${esc(a.note)}">
-    <div class="row" style="margin-top:14px"><button class="b grow" onclick="salvaArt(${codice ? 'false' : 'true'})">Salva</button><button class="b s" onclick="chiudi()">Annulla</button></div>
-  `);
-  if (!codice) $('fCat').onchange = () => { const c = D.categorie.find(x => x.nome === $('fCat').value); if (c && c.prefisso && !$('fCod').value) { $('fCod').value = c.prefisso + '-'; $('fCod').focus(); } };
-  const r2 = n => Math.round(n * 100) / 100;
-  const daPrezzo = i => { const c = num($('fCosto').value), v = $('fP' + i).value; $('fR' + i).value = c && v !== '' ? Math.round((num(v) / c - 1) * 100) : ''; };
-  const daRic = i => { const c = num($('fCosto').value), v = $('fR' + i).value; if (c && v !== '') $('fP' + i).value = r2(c * (1 + num(v) / 100)); };
-  D.listini.forEach((l, i) => { $('fP' + i).oninput = () => daPrezzo(i); $('fR' + i).oninput = () => daRic(i); daPrezzo(i); });
-  $('fCosto').oninput = () => D.listini.forEach((l, i) => daPrezzo(i));
-}
-function salvaArt(nuovo) {
-  const prezzi = {};
-  D.listini.forEach((l, i) => { const v = $('fP' + i).value.trim(); prezzi[l.nome] = v === '' ? '' : num(v); });
-  const a = {
-    codice: $('fCod').value.trim(), nome: $('fNome').value, varianti: $('fVar').value, categoria: $('fCat').value,
-    um: $('fUm').value, unita: num($('fUn').value), costo: $('fCosto').value.trim() === '' ? '' : ($('fCosto').value === $('fCosto').defaultValue && codiceForm ? art(codiceForm).costo : num($('fCosto').value)),   // costo non toccato: tengo tutti i decimali
-    min: num($('fMin').value), mag: nuovo ? num($('fMag').value) : 0, note: $('fNote').value, prezzi
-  };
-  salva('salvaArticolo', [a, nuovo], 'Articolo salvato');
-}
-
-/* ---------- ORDINI FORNITORI ---------- */
-function vOrdini() {
-  const ord = D.ordini.filter(o => S.chiusi || (o.stato !== 'Completato' && o.stato !== 'Annullato'));
-  $('view').innerHTML = `
-    <div class="row">
-      <button class="b" onclick="formOrdine()">+ Nuovo ordine</button>
-      <label class="grow" style="margin:0"><input type="checkbox" ${S.chiusi ? 'checked' : ''} onchange="S.chiusi=this.checked;render()"> Mostra anche chiusi</label>
-    </div>
-    <h2>${S.chiusi ? 'Tutti gli ordini' : 'Ordini in arrivo'}</h2>
-    ${!ord.length ? '<p class="mut">Nessun ordine.</p>' : ord.map(o => {
-      const tot = o.righe.reduce((s, r) => s + r.ordinata * ((art(r.codice) || {}).costo || 0), 0);
-      const ric = o.righe.reduce((s, r) => s + Math.min(r.ricevuta, r.ordinata), 0), ordQ = o.righe.reduce((s, r) => s + r.ordinata, 0);
-      return `<div class="card click" onclick="dettOrdine(${js(o.numero)})">
-        <div class="row"><b class="grow">${esc(o.numero)} · ${esc(o.fornitore)}</b><span class="pill ${o.stato === 'Parziale' ? 'low' : o.stato === 'In arrivo' ? 'in' : ''}">${esc(o.stato)}</span></div>
-        <div class="mut">Ordinato il ${dataIt(o.data)}${o.prevista ? ' · previsto il ' + dataIt(o.prevista) : ''} · ${o.righe.length} articoli · ${eur(tot)}</div>
-        <div class="mut">${o.righe.length ? `Ricevuti ${qf(ric)} su ${qf(ordQ)}` : '<b style="color:var(--warn)">Nessun articolo: aprilo per aggiungerli</b>'}</div>
-        ${controlloDi(o.numero) ? `<div style="margin-top:4px">${riassuntoControllo(controlloDi(o.numero))}</div>` : ''}
-      </div>`;
-    }).join('')}`;
-}
-// controllo merce fatto dall'aiutante (non ancora "visto")
-const controlloDi = n => (D.controlli || []).find(c => c.numero === n);
-function riassuntoControllo(c) {
-  const m = c.righe.reduce((t, r) => t + r.mancanti, 0), r = c.righe.reduce((t, x) => t + x.rotti, 0), non = c.righe.filter(x => !x.ok && !x.mancanti && !x.rotti).length;
-  const pb = [m ? `${qf(m)} mancanti` : '', r ? `${qf(r)} ${r === 1 ? 'rotto' : 'rotti'}` : '', non ? `${non} non controllati` : ''].filter(Boolean);
-  return pb.length ? `<span class="stato" style="background:var(--zerobg);color:var(--zero)">⚠️ Controllato da ${esc(c.utente)}: ${pb.join(', ')}</span>`
-    : `<span class="stato" style="background:rgba(26,127,55,.14);color:var(--ok)">✅ Controllato da ${esc(c.utente)}: tutto a posto</span>`;
-}
-function dettOrdine(n) {
-  const o = D.ordini.find(x => x.numero === n);
-  const aperto = o.stato !== 'Completato' && o.stato !== 'Annullato';
-  const nessunoRicevuto = o.righe.every(r => !r.ricevuta);
-  const ctl = controlloDi(n), daCtl = cod => ctl ? ctl.righe.find(x => x.codice === cod) : null;
-  apri(`
-    <h3>${esc(o.numero)} · ${esc(o.fornitore)}</h3>
-    ${ctl ? `<div class="card" style="background:var(--soft);margin:8px 0">${riassuntoControllo(ctl)}
-      <div class="mut" style="margin-top:6px">Il ${dataIt(String(ctl.data).slice(0, 10))}. Le quantità "Arrivati ora" qui sotto tolgono già mancanti e rotti.${ctl.note ? '<br>Nota: ' + esc(ctl.note) : ''}</div>
-      <button class="b s" style="margin-top:8px" onclick="salva('controlloVisto',[${js(n)}],'Controllo segnato come visto')">Segna come visto</button></div>` : ''}
-    <div class="mut">${esc(o.stato)} · ordinato il ${dataIt(o.data)}${o.prevista ? ' · previsto il ' + dataIt(o.prevista) : ''}${o.note ? ' · ' + esc(o.note) : ''}</div>
-    ${o.righe.length ? `${aperto ? `<div class="row" style="margin-top:10px"><span class="grow mut" id="spConta"></span>
-        <button class="b s" onclick="spuntaTutto(${js(o.numero)}, ${o.righe.length}, true)">Spunta tutto</button><button class="b s" onclick="spuntaTutto(${js(o.numero)}, ${o.righe.length}, false)">Togli</button></div>` : ''}
-      <table style="margin-top:6px">
-      <tr>${aperto ? '<th style="width:40px">✓</th>' : ''}<th>Articolo</th><th class="n">Ordinati</th><th class="n">Ricevuti</th>${aperto ? '<th class="n">Arrivati ora</th>' : ''}</tr>
-      ${o.righe.map((r, i) => { const a = art(r.codice), resto = Math.max(0, r.ordinata - r.ricevuta); return `
-        <tr id="rr${i}" class="${aperto && !resto ? 'fatto' : ''}">${aperto ? `<td>${resto ? `<input type="checkbox" class="spunta" id="sp${i}" onchange="spunta(${js(o.numero)}, ${i}, this.checked)">` : '✅'}</td>` : ''}
-        <td>${esc(a ? nomeArt(a) : r.codice)}<div class="mut">${esc(r.codice)}</div>${(c => c && (c.mancanti || c.rotti) ? `<div style="color:var(--zero);font-size:12px;font-weight:700">⚠️ ${[c.mancanti ? 'mancano ' + qf(c.mancanti) : '', c.rotti ? qf(c.rotti) + ' rotti' : ''].filter(Boolean).join(' · ')}</div>` : '')(daCtl(r.codice))}</td><td class="n">${qf(r.ordinata)}</td><td class="n">${qf(r.ricevuta)}</td>
-        ${aperto ? `<td class="n">${resto ? `<input id="rq${i}" inputmode="decimal" value="${(c => c ? Math.max(0, resto - c.mancanti - c.rotti) : resto)(daCtl(r.codice))}">` : ''}</td>` : ''}</tr>`; }).join('')}
-    </table>` : '<p class="mut">Questo ordine non ha ancora articoli.</p>'}
-    ${aperto && o.righe.length ? `
-      <p class="mut">Spunta gli articoli man mano che li controlli (le spunte restano salvate su questo telefono anche se chiudi l'app). Correggi la quantità se ne è arrivata solo una parte: il resto rimane "in arrivo".</p>
-      <button class="b" id="spReg" style="width:100%" onclick="ricevi(${js(o.numero)}, ${o.righe.length})">Registra arrivo in magazzino</button>` : ''}
-    ${aperto ? `
-      <h2>Aggiungi articoli all'ordine</h2>
-      <div id="oRighe"></div>
-      <div class="row"><button class="b s" onclick="rigaOrdine()">+ Riga</button><button class="b s grow" onclick="aggiungiRighe(${js(o.numero)})">Salva articoli aggiunti</button></div>
-      <p class="mut" id="oTot"></p>
-      <h2>Stato dell'ordine</h2>
-      <div class="row"><select id="oStato" class="grow">${options(D.stati.filter(x => x !== 'Completato' && x !== 'Annullato'), o.stato)}</select><button class="b s" onclick="statoOrdine(${js(o.numero)}, $('oStato').value)">Cambia stato</button></div>
-      <div class="row" style="margin-top:10px">
-        ${!nessunoRicevuto ? `<button class="b s grow" onclick="statoOrdine(${js(o.numero)},'Completato')">Chiudi (il resto non arriverà)</button>` : ''}
-        ${nessunoRicevuto ? `<button class="b d grow" onclick="statoOrdine(${js(o.numero)},'Annullato')">Annulla ordine</button>` : ''}
-      </div>` : ''}
-  `);
-  if (aperto) {
-    rigaOrdine();
-    // se non ho ancora spuntato niente e l'aiutante ha controllato, parto dalle sue spunte
-    if (!spunte(o.numero).length && ctl) o.righe.forEach((r, i) => { const c = daCtl(r.codice), q = $('rq' + i); if (c && c.ok && q && num(q.value) > 0) $('sp' + i).checked = true; });
-    else spunte(o.numero).forEach(i => { const c = $('sp' + i); if (c) c.checked = true; });
-    contaSpunte(o.numero, o.righe.length);
-  }
-}
-// spunte "controllato" durante l'arrivo della merce: salvate sul telefono, per ordine
-const spunte = n => { try { return JSON.parse(store.get('spunte_' + n) || '[]'); } catch (e) { return []; } };
-function spunta(n, i, si) {
-  const l = spunte(n).filter(x => x !== i); if (si) l.push(i);
-  store.set('spunte_' + n, JSON.stringify(l));
-  contaSpunte(n);
-}
-function spuntaTutto(n, righe, si) {
-  const l = [];
-  for (let i = 0; i < righe; i++) { const c = $('sp' + i); if (c) { c.checked = si; if (si) l.push(i); } }
-  store.set('spunte_' + n, JSON.stringify(l)); contaSpunte(n);
-}
-function contaSpunte(n) {
-  const tot = document.querySelectorAll('.spunta').length, fatte = document.querySelectorAll('.spunta:checked').length;
-  document.querySelectorAll('.spunta').forEach(c => c.closest('tr').classList.toggle('ok', c.checked));
-  if ($('spConta')) $('spConta').textContent = `Controllati ${fatte} di ${tot}`;
-  if ($('spReg')) {
-    $('spReg').textContent = fatte ? (fatte === 1 ? 'Registra arrivo dell\'articolo spuntato' : `Registra arrivo dei ${fatte} articoli spuntati`) : 'Spunta gli articoli arrivati';
-    $('spReg').disabled = !fatte;
-  }
-}
-async function ricevi(n, righe) {
-  const ric = [];
-  for (let i = 0; i < righe; i++) { const c = $('sp' + i); if (c && c.checked) ric.push({ riga: i, qta: num($('rq' + i).value) }); }
-  if (!ric.length) return toast('Spunta almeno un articolo arrivato', true);
-  try { await salva('riceviOrdine', [n, ric], 'Arrivo registrato'); store.del('spunte_' + n); } catch (e) {}
-}
-function aggiungiRighe(n) { salva('aggiungiRigheOrdine', [n, righeForm()], 'Articoli aggiunti all\'ordine'); }
-function statoOrdine(n, stato) { salva('cambiaStatoOrdine', [n, stato], 'Ordine ' + stato.toLowerCase()); }
-
-function formOrdine() {
-  apri(`
-    <h3>Nuovo ordine fornitore</h3>
-    <div class="grid">
-      <div><label>Fornitore</label><input id="oFor" list="dlfo">${datalist('dlfo', D.fornitori)}</div>
-      <div><label>Arrivo previsto</label><input id="oPrev" type="date"></div>
-    </div>
-    <label>Note</label><input id="oNote">
-    <h2>Articoli</h2>
-    <div id="oRighe"></div>
-    <div class="row"><button class="b s" onclick="rigaOrdine()">+ Riga</button><button class="b s" onclick="sottoScorta()">+ Articoli sotto scorta</button></div>
-    <p class="mut" id="oTot"></p>
-    <div class="row"><button class="b grow" onclick="salvaOrdine()">Crea ordine</button><button class="b s" onclick="chiudi()">Annulla</button></div>
-  `);
-  rigaOrdine();
-}
-function sottoScorta() {
-  const gia = righeForm().map(r => r.codice);
-  D.articoli.filter(a => a.min && a.mag + a.vend + a.arrivo <= a.min && !gia.includes(a.codice)).forEach(a => rigaOrdine(a.codice));
-}
-function rigaOrdine(codice) {
-  const d = document.createElement('div');
-  d.className = 'grid'; d.style.cssText = 'grid-template-columns:3fr 1fr;margin-bottom:6px';
-  const a0 = codice ? art(codice) : null;
-  d.innerHTML = `<input class="oA" list="dlart" placeholder="🔍 Scrivi nome, variante o codice" value="${a0 ? esc(etichetta(a0)) : ''}"><input class="oQ" inputmode="decimal" placeholder="Qtà">`;
-  if (!$('dlart')) document.body.insertAdjacentHTML('beforeend', datalist('dlart', D.articoli.slice().sort((x, y) => nomeArt(x).localeCompare(nomeArt(y), 'it')).map(etichetta)));
-  $('oRighe').appendChild(d);
-  d.querySelector('.oA').oninput = d.querySelector('.oQ').oninput = totOrdine;
-  totOrdine();
-}
-function righeForm() {
-  return [...document.querySelectorAll('#oRighe > div')].map(d => ({ codice: codiceDa(d.querySelector('.oA').value), qta: num(d.querySelector('.oQ').value) }))
-    .filter(r => r.codice);
-}
-function totOrdine() {
-  const sbagliati = righeForm().filter(r => !art(r.codice)).map(r => r.codice);
-  $('oTot').innerHTML = 'Valore al costo: ' + eur(righeForm().reduce((s, r) => s + r.qta * ((art(r.codice) || {}).costo || 0), 0)) +
-    (sbagliati.length ? ` · <b style="color:var(--err)">articolo non trovato: ${esc(sbagliati.join(', '))}</b>` : '');
-}
-function salvaOrdine() {
-  salva('creaOrdine', [{ fornitore: $('oFor').value, prevista: $('oPrev').value, note: $('oNote').value, righe: righeForm() }], 'Ordine creato');
-}
-
-/* ---------- LISTINI ---------- */
-function vListini() {
-  if (!listino(S.listino)) S.listino = D.listini[0] ? D.listini[0].nome : '';
-  const l = listino(S.listino);
-  if (!l) { $('view').innerHTML = '<p class="mut">Nessun listino. Creane uno in Altro.</p>'; return; }
-  const vista = store.get('vistaListini') || 'estesa';
-  const tasti = `<div class="row" style="margin-bottom:10px;flex-wrap:nowrap">
-      <button class="b grow ${vista === 'estesa' ? '' : 's'}" onclick="store.set('vistaListini','estesa');render()">📋 Estesa</button>
-      <button class="b grow ${vista === 'semplice' ? '' : 's'}" onclick="store.set('vistaListini','semplice');render()">🏷️ Semplificata</button></div>
-    <button class="b s" style="width:100%;margin-bottom:10px" onclick="pdfListino(S.listino)">📄 Scarica PDF del listino ${esc(l.nome)}</button>`;
-  if (vista === 'semplice') return listiniSemplici(tasti);
-  const clienti = D.clienti.filter(c => c.listino === l.nome).map(c => c.nome);
-  const ordine = D.categorie.map(c => c.nome);
-  const cats = [...new Set(D.articoli.map(a => a.categoria || 'Senza categoria'))].sort((x, y) => (ordine.indexOf(x) + 1 || 999) - (ordine.indexOf(y) + 1 || 999));
-  $('view').innerHTML = tasti + `
-    <select id="lst">${options(D.listini.map(x => x.nome), l.nome)}</select>
-    <p class="mut">${clienti.length ? 'Usato da: ' + esc(clienti.join(', ')) + '. ' : ''}${l.collegato ? `I prezzi vuoti seguono il listino ${esc(l.collegato)}. ` : ''}Tocca un prezzo per cambiarlo; svuotalo per togliere l'articolo da questo listino.</p>
-    ${cats.map(c => `<h2>${esc(c)}</h2><div class="card"><table>
-      <tr><th>Articolo</th><th class="n">Costo</th><th class="n">Prezzo</th><th class="n">Ricavo</th><th class="n">Ricarico</th></tr>
-      ${D.articoli.filter(a => (a.categoria || 'Senza categoria') === c).map(a => {
-        const p = prezzo(l.nome, a.codice), g = p.prezzo != null ? guadagno(p.prezzo, a.costo) : null;
-        return `<tr><td>${esc(nomeArt(a))}<div class="mut">${esc(a.codice)}</div></td><td class="n mut">${a.costo ? eur(a.costo) : '–'}</td>
-          <td class="n"><input inputmode="decimal" value="${p.prezzo != null && !p.collegato ? p.prezzo : ''}" placeholder="${p.collegato && p.prezzo != null ? p.prezzo : ''}" onchange="cambiaPrezzo(${js(a.codice)}, this.value)"></td>
-          <td class="n">${g ? eur(g.g) : ''}</td><td class="n">${g && a.costo ? pct(g.ric) : ''}</td></tr>`; }).join('')}
-    </table></div>`).join('')}`;
-  $('lst').onchange = e => { S.listino = e.target.value; render(); };
-}
-// stessa resa della scheda listini dell'app semplificata: pulsanti listino, cerca, categorie del listino, nome e prezzo
-/* ---------- PDF DEL LISTINO (solo app completa) ----------
- * Creo il PDF direttamente nel telefono, senza librerie esterne: nome articolo e prezzo, divisi per categoria.
- */
-const LARG = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,
-  667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,
-  556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
-const larg = (t, pt) => [...t].reduce((w, c) => { const k = c.charCodeAt(0); return w + (k >= 32 && k <= 126 ? LARG[k - 32] : c === '€' ? 556 : 556); }, 0) * pt / 1000;
-const pdfTesto = t => [...String(t)].map(c => { const k = c.charCodeAt(0); if (c === '€') return '\x80'; if (c === '’') return "'"; if (c === '–' || c === '—') return '-';
-  if (c === '(' || c === ')' || c === '\\') return '\\' + c; return k < 256 ? c : '?'; }).join('');
-function tronca(t, pt, max) { if (larg(t, pt) <= max) return t; while (t.length > 1 && larg(t + '…', pt) > max) t = t.slice(0, -1); return t.replace(/\s+$/, '') + '...'; }
-
-async function pdfListino(nome) {
-  const pr = D.prezzi[nome] || {}, ordine = D.categorie.map(c => c.nome);
-  const items = D.articoli.filter(a => pr[a.codice] != null).sort((x, y) => nomeArt(x).localeCompare(nomeArt(y), 'it'));
-  if (!items.length) return toast('Questo listino non ha prezzi', true);
-  const cats = [...new Set(items.map(a => a.categoria || 'Senza categoria'))].sort((x, y) => (ordine.indexOf(x) + 1 || 999) - (ordine.indexOf(y) + 1 || 999));
-  const W = 595, H = 842, M = 48, RIGA = 17, oggi = new Date().toLocaleDateString('it-IT');
-  const pagine = []; let op, y;
-  const testo = (x, yy, t, pt, bold, col) => op.push(`BT ${col || '0.11 0.13 0.15'} rg /${bold ? 'F2' : 'F1'} ${pt} Tf ${x.toFixed(1)} ${yy.toFixed(1)} Td (${pdfTesto(t)}) Tj ET`);
-  const rett = (x, yy, w, h, col) => op.push(`${col} rg ${x} ${yy.toFixed(1)} ${w} ${h} re f`);
-  const nuova = () => {
-    op = []; pagine.push(op); y = H - M;
-    rett(0, H - 92, W, 92, '0.12 0.37 0.75');
-    testo(M, H - 48, 'ChrisGeckos', 22, true, '1 1 1');
-    testo(M, H - 72, 'Listino ' + nome, 13, false, '1 1 1');
-    const d = 'Prezzi aggiornati al ' + oggi; testo(W - M - larg(d, 10), H - 72, d, 10, false, '0.87 0.91 0.98');
-    y = H - 92 - 28;
-  };
-  nuova();
-  cats.forEach(c => {
-    if (y < M + 60) nuova();
-    rett(M - 6, y - 6, W - 2 * M + 12, 22, '0.99 0.93 0.93');
-    testo(M, y, c.toUpperCase(), 11, true, '0.83 0.18 0.18');
-    y -= RIGA + 10;
-    items.filter(a => (a.categoria || 'Senza categoria') === c).forEach((a, i) => {
-      if (y < M + 20) { nuova(); testo(M, y, c.toUpperCase() + ' (segue)', 11, true, '0.83 0.18 0.18'); y -= RIGA + 6; }
-      if (i % 2) rett(M - 6, y - 5, W - 2 * M + 12, RIGA, '0.96 0.97 0.98');
-      const p = eur(pr[a.codice]).replace(/\u00a0|\u202f/g, ' ');
-      testo(M, y, tronca(nomeArt(a), 10.5, W - 2 * M - 90), 10.5, false);
-      testo(W - M - larg(p, 10.5), y, p, 10.5, true);
-      y -= RIGA;
-    });
-    y -= 10;
-  });
-  // piè di pagina con numero
-  pagine.forEach((o, i) => { op = o; const t = `Pagina ${i + 1} di ${pagine.length}`; testo((W - larg(t, 8)) / 2, 24, t, 8, false, '0.45 0.5 0.56'); });
-  // assemblo il file PDF
-  const ogg = [], n0 = 5;
-  ogg[1] = '<< /Type /Catalog /Pages 2 0 R >>';
-  ogg[2] = `<< /Type /Pages /Count ${pagine.length} /Kids [${pagine.map((_, i) => (n0 + 2 * i) + ' 0 R').join(' ')}] >>`;
-  ogg[3] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
-  ogg[4] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
-  pagine.forEach((o, i) => {
-    const flusso = o.join('\n');
-    ogg[n0 + 2 * i] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${n0 + 2 * i + 1} 0 R >>`;
-    ogg[n0 + 2 * i + 1] = `<< /Length ${flusso.length} >>\nstream\n${flusso}\nendstream`;
-  });
-  let out = '%PDF-1.4\n%\xe2\xe3\xcf\xd3\n'; const pos = [];
-  for (let i = 1; i < ogg.length; i++) { if (!ogg[i]) continue; pos[i] = out.length; out += `${i} 0 obj\n${ogg[i]}\nendobj\n`; }
-  const xref = out.length;
-  out += `xref\n0 ${ogg.length}\n0000000000 65535 f \n`;
-  for (let i = 1; i < ogg.length; i++) out += pos[i] != null ? String(pos[i]).padStart(10, '0') + ' 00000 n \n' : '0000000000 65535 f \n';
-  out += `trailer\n<< /Size ${ogg.length} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
-  const byte = new Uint8Array(out.length); for (let i = 0; i < out.length; i++) byte[i] = out.charCodeAt(i) & 255;
-  const nomeFile = `Listino ${nome} ${oggi.replace(/\//g, '-')}.pdf`;
-  const blob = new Blob([byte], { type: 'application/pdf' });
-  // su iPhone il download diretto da app installata non funziona bene: uso "Condividi" (Salva su File, WhatsApp, Mail…)
-  if (/iPhone|iPad|iPod/i.test(navigator.userAgent) && navigator.canShare) {
-    const f = new File([blob], nomeFile, { type: 'application/pdf' });
-    if (navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: nomeFile }); return; } catch (e) { if (e.name === 'AbortError') return; } }
-  }
-  const u = URL.createObjectURL(blob), a = document.createElement('a');
-  a.href = u; a.download = nomeFile; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(u), 60000);
-  toast('PDF del listino ' + nome + ' scaricato');
-}
-
-function listiniSemplici(tasti) {
-  S.sl = S.listino;
-  const pr = D.prezzi[S.sl] || {}, usate = new Set(D.articoli.filter(a => pr[a.codice] != null).map(a => a.categoria));
-  const cats = D.categorie.map(c => c.nome).filter(c => usate.has(c));
-  if (S.cat && !cats.includes(S.cat)) S.cat = '';
-  $('view').innerHTML = tasti + `<div class="lis">${D.listini.map(l => { const n = Object.keys(D.prezzi[l.nome] || {}).length;
-      return `<button class="${l.nome === S.sl ? 'on' : ''}" onclick="S.listino=${js(l.nome)};render()">${l.nome === S.sl ? '✓ ' : ''}${esc(l.nome)}<small>${n} prodotti</small></button>`; }).join('')}</div>
-    <div class="row">
-      <div class="cerca grow"><input id="q" placeholder="🔍 Cerca articolo" value="${esc(S.q)}"><button class="x" id="qx" aria-label="Cancella" style="${S.q ? '' : 'display:none'}">✕</button></div>
-      <select id="cat" style="width:auto"><option value="">Tutte le categorie</option>${options(cats, S.cat)}</select>
-    </div>
-    <div id="lista"></div>`;
-  $('q').oninput = e => { S.q = e.target.value; $('qx').style.display = S.q ? '' : 'none'; listaListino(); };
-  $('qx').onclick = () => { S.q = ''; $('q').value = ''; $('qx').style.display = 'none'; listaListino(); $('q').focus(); };
-  $('cat').onchange = e => { S.cat = e.target.value; listaListino(); };
-  listaListino();
-}
-function cambiaPrezzo(codice, val) {
-  salva('salvaPrezzo', [S.listino, codice, val.trim() === '' ? '' : num(val)], 'Prezzo salvato', true);
-}
-
-/* ---------- ALTRO: clienti, listini, categorie ---------- */
-function vAltro() {
-  const nomiListini = D.listini.map(l => l.nome);
-  $('view').innerHTML = TASTO_MODO + `
-    <h2>Clienti</h2>
-    <div class="card">
-      ${D.clienti.map(c => `<div class="row" style="padding:4px 0"><span class="grow">${esc(c.nome)}</span><span class="mut">listino ${esc(c.listino || '–')}</span></div>`).join('') || '<p class="mut">Nessun cliente.</p>'}
-      <div class="grid" style="margin-top:8px"><input id="cNome" placeholder="Nome cliente"><select id="cList">${options(nomiListini)}</select></div>
-      <button class="b s" style="margin-top:8px" onclick="salva('salvaCliente',[{nome:$('cNome').value,listino:$('cList').value}],'Cliente salvato')">Salva cliente</button>
-      <p class="mut">Se il nome esiste già, il cliente viene aggiornato. Per prezzi su misura crea un listino col suo nome.</p>
-    </div>
-    <h2>Listini</h2>
-    <div class="card">
-      ${D.listini.map(l => `<div class="row" style="padding:4px 0"><span class="grow">${esc(l.nome)}</span><span class="mut">${Object.keys(D.prezzi[l.nome] || {}).length} prezzi</span></div>`).join('')}
-      <div class="row" style="margin-top:8px"><input class="grow" id="lNome" placeholder="Nome nuovo listino"><button class="b s" onclick="salva('creaListino',[$('lNome').value],'Listino creato')">Crea listino</button></div>
-      <p class="mut">Si crea il foglio Prezzi_&lt;nome&gt; vuoto: poi metti i prezzi dalla scheda Listini.</p>
-    </div>
-    <h2>Categorie e prefissi dei codici</h2>
-    <div class="card">
-      ${D.categorie.map(c => `<span class="pill">${esc(c.nome)} · ${esc(c.prefisso)}</span>`).join('')}
-      <div class="grid" style="grid-template-columns:2fr 1fr auto;margin-top:8px"><input id="nCat" placeholder="Categoria"><input id="nPref" placeholder="Prefisso (es. LAM)" maxlength="4"><button class="b s" onclick="salva('aggiungiCategoria',[$('nCat').value,$('nPref').value],'Categoria salvata')">Salva</button></div>
-    </div>
-    <p class="mut">Tutti i dati sono nel <a href="${esc(D.urlFoglio)}" target="_blank">foglio Google</a>: puoi modificarli anche da lì.</p>`;
-}
-
-applicaTema();
-try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applicaTema); } catch (e) {}
-if (!store.get('api')) mancaApi(); else if (store.get('pin')) avvia(); else login();
-// funziona anche come app installata: la schermata si apre subito anche senza rete
-// aggiornamento automatico: controllo se c'è una versione nuova all'apertura e ogni volta che l'app torna in primo piano;
-// se c'è, la pagina si ricarica da sola (una volta sola)
-if ('serviceWorker' in navigator) {
-  const giaControllata = !!navigator.serviceWorker.controller;
-  let ricaricata = false;
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (giaControllata && !ricaricata) { ricaricata = true; location.reload(); } });
-  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
-    const controlla = () => reg.update().catch(() => {});
-    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') controlla(); });
-    setInterval(controlla, 30 * 60 * 1000);
-  }).catch(() => {});
-}
-</script>
+    <script src="script.js?v=10"></script>
 </body>
 </html>
