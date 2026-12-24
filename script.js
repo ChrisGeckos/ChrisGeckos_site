@@ -230,7 +230,10 @@ const translations = {
         "ph-message": "Scrivi qui il tuo messaggio...",
         "ph-avail-search": "es. emerine, tangerine eclipse…",
         "ph-guide-search": "Cerca per nome scientifico o comune (es. Leopardino, Eublepharis)...",
-        "footer-copy": "© 2018 - 2026 ChrisGeckos. Tutti i diritti riservati. Allevamento Rettili Treviso."
+        "footer-copy": "© 2018 - 2026 ChrisGeckos. Tutti i diritti riservati. Allevamento Rettili Treviso.",
+        "footer-privacy": "Informativa privacy",
+        "privacy-accept": "Ho letto l'",
+        "privacy-link": "informativa privacy"
     },
     en: {
         "nav-about": "About Us?",
@@ -444,7 +447,10 @@ const translations = {
         "ph-message": "Write your message here...",
         "ph-avail-search": "eg. emerine, tangerine eclipse…",
         "ph-guide-search": "Search by scientific or common name (e.g. Leopard, Eublepharis)...",
-        "footer-copy": "© 2018 - 2026 ChrisGeckos. All rights reserved. Reptile Breeding Treviso."
+        "footer-copy": "© 2018 - 2026 ChrisGeckos. All rights reserved. Reptile Breeding Treviso.",
+        "footer-privacy": "Privacy notice (Italian)",
+        "privacy-accept": "I have read the ",
+        "privacy-link": "privacy notice"
     }
 };
 
@@ -2414,6 +2420,8 @@ async function inviaMessaggio(event) {
     payload['Presa visione termini di servizio'] = (isVisible('terms-box') && document.getElementById('input-termini').checked)
         ? 'Confermata il ' + new Date().toLocaleString('it-IT')
         : 'Non richiesta (messaggio senza prenotazione)';
+    payload['Informativa privacy'] = document.getElementById('input-privacy') && document.getElementById('input-privacy').checked
+        ? 'Presa visione confermata il ' + new Date().toLocaleString('it-IT') : '-';
     payload['Messaggio'] = val('input-messaggio');
     payload['Lingua del sito'] = it ? 'Italiano' : 'English';
 
@@ -2502,6 +2510,8 @@ function saveDraft() {
         DRAFT_FIELDS.forEach(id => { const el = document.getElementById(id); if (el) d[id] = el.value; });
         const terms = document.getElementById('input-termini');
         d['input-termini'] = !!(terms && terms.checked);
+        const priv = document.getElementById('input-privacy');
+        d['input-privacy'] = !!(priv && priv.checked);
         localStorage.setItem(DRAFT_KEY, JSON.stringify(d));
     } catch (e) { /* storage non disponibile: il modulo funziona comunque */ }
 }
@@ -2530,6 +2540,8 @@ function restoreDraft(d) {
     set('select-provincia', d['select-provincia']);
     const terms = document.getElementById('input-termini');
     if (terms && d['input-termini'] && d['form-oggetto'] === 'Prenotazione') terms.checked = true;
+    const priv = document.getElementById('input-privacy');
+    if (priv && d['input-privacy']) priv.checked = true;
     draftFiera = d['select-fiera'] || null;
     applyDraftFiera();
 }
@@ -2559,11 +2571,11 @@ function initDraft() {
     // Salva la bozza solo quando si va a leggere i termini di servizio
     document.addEventListener('click', e => {
         const a = e.target.closest && e.target.closest('a[href]');
-        if (a && /termini\.html/.test(a.getAttribute('href'))) saveDraft();
+        if (a && /(termini|privacy)\.html/.test(a.getAttribute('href'))) saveDraft();
     }, true);
 
     const nav = (performance.getEntriesByType('navigation')[0] || {}).type;
-    const fromTerms = nav === 'back_forward' || /termini\.html/.test(document.referrer);
+    const fromTerms = nav === 'back_forward' || /(termini|privacy)\.html/.test(document.referrer);
     const d = readDraft();
     if (d && fromTerms && nav !== 'reload') restoreDraft(d);
     discardDraft();   // la bozza vale una sola volta

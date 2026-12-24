@@ -1,47 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.chrisgeckos.it/</loc>
+    <loc>https://chrisgeckos.it/</loc>
     <lastmod>2026-11-17</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.chrisgeckos.it/disponibilita.html</loc>
+    <loc>https://chrisgeckos.it/disponibilita.html</loc>
     <lastmod>2026-11-17</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.chrisgeckos.it/schede.html</loc>
+    <loc>https://chrisgeckos.it/schede.html</loc>
     <lastmod>2026-11-17</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.chrisgeckos.it/fiere.html</loc>
+    <loc>https://chrisgeckos.it/fiere.html</loc>
     <lastmod>2026-11-17</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.chrisgeckos.it/chi-siamo.html</loc>
+    <loc>https://chrisgeckos.it/chi-siamo.html</loc>
     <lastmod>2026-11-17</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.chrisgeckos.it/contatti.html</loc>
+    <loc>https://chrisgeckos.it/contatti.html</loc>
     <lastmod>2026-11-17</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.chrisgeckos.it/scheda-paroedura-picta.html</loc>
+    <loc>https://chrisgeckos.it/scheda-paroedura-picta.html</loc>
     <lastmod>2026-11-17</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.chrisgeckos.it/scheda-lepidodactylus-lugubris.html</loc>
+    <loc>https://chrisgeckos.it/scheda-lepidodactylus-lugubris.html</loc>
     <lastmod>2026-11-17</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.chrisgeckos.it/termini.html</loc>
+    <loc>https://chrisgeckos.it/termini.html</loc>
+    <lastmod>2026-11-17</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://chrisgeckos.it/privacy.html</loc>
     <lastmod>2026-11-17</lastmod>
     <priority>0.6</priority>
   </url>

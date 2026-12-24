@@ -131,3 +131,10 @@
 .share-menu a:hover, .share-menu button:hover { background: rgba(255,255,255,.08); }
 .share-menu i { width: 1.1rem; text-align: center; }
 .avail-card.shared-focus { border-color: #facc15 !important; box-shadow: 0 0 0 3px rgba(250,204,21,.55), 0 0 30px rgba(250,204,21,.25); transition: box-shadow .4s ease, border-color .4s ease; }
+
+/* Elenchi annidati di termini e privacy */
+.doc-content ol > li { margin-bottom: .9rem; }
+.doc-content ul.terms-sub { list-style: none; margin: .5rem 0 0 .2rem; padding-left: .9rem; border-left: 2px solid rgba(34,197,94,.35); }
+.doc-content ul.terms-sub li { margin-bottom: .45rem; }
+.doc-content table { display: table; }
+@media (max-width: 640px) { .doc-content table { display: block; } }
