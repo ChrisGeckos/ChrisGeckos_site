@@ -1,0 +1,67 @@
+/* Caratteri e icone ospitati sul sito (nessun collegamento a Google Fonts o a server esterni) */
+@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:300;src:url('inter-latin-300.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:400;src:url('inter-latin-400.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:500;src:url('inter-latin-500.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:600;src:url('inter-latin-600.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:700;src:url('inter-latin-700.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Montserrat';font-style:normal;font-display:swap;font-weight:600;src:url('montserrat-latin-600.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Montserrat';font-style:normal;font-display:swap;font-weight:700;src:url('montserrat-latin-700.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Montserrat';font-style:normal;font-display:swap;font-weight:800;src:url('montserrat-latin-800.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Montserrat';font-style:normal;font-display:swap;font-weight:900;src:url('montserrat-latin-900.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+
+/* Font Awesome Free 6.4.0 - fontawesome.com (icone CC BY 4.0, caratteri SIL OFL 1.1, codice MIT). Solo le icone usate nel sito. */
+@font-face{font-family:'Font Awesome 6 Free';font-style:normal;font-weight:900;font-display:block;src:url('fa-solid-900.woff2') format('woff2');}
+@font-face{font-family:'Font Awesome 6 Free';font-style:normal;font-weight:400;font-display:block;src:url('fa-regular-400.woff2') format('woff2');}
+@font-face{font-family:'Font Awesome 6 Brands';font-style:normal;font-weight:400;font-display:block;src:url('fa-brands-400.woff2') format('woff2');}
+.fa,.fa-solid,.fa-regular,.fa-brands{-moz-osx-font-smoothing:grayscale;-webkit-font-smoothing:antialiased;display:var(--fa-display,inline-block);font-style:normal;font-variant:normal;line-height:1;text-rendering:auto;}
+.fa-solid,.fa{font-family:'Font Awesome 6 Free';font-weight:900;}
+.fa-regular{font-family:'Font Awesome 6 Free';font-weight:400;}
+.fa-brands{font-family:'Font Awesome 6 Brands';font-weight:400;}
+.fa-solid::before,.fa-regular::before,.fa-brands::before,.fa::before{content:var(--fa);}
+.fa-align-left{--fa:"\f036";}
+.fa-apple-whole{--fa:"\f5d1";}
+.fa-arrow-left{--fa:"\f060";}
+.fa-arrow-right{--fa:"\f061";}
+.fa-arrow-up-right-from-square{--fa:"\f08e";}
+.fa-bars{--fa:"\f0c9";}
+.fa-book-open{--fa:"\f518";}
+.fa-bowl-food{--fa:"\e4c6";}
+.fa-boxes-packing{--fa:"\e4c7";}
+.fa-calendar{--fa:"\f133";}
+.fa-chevron-down{--fa:"\f078";}
+.fa-circle-check{--fa:"\f058";}
+.fa-circle-info{--fa:"\f05a";}
+.fa-copy{--fa:"\f0c5";}
+.fa-dna{--fa:"\f471";}
+.fa-download{--fa:"\f019";}
+.fa-dragon{--fa:"\f6d5";}
+.fa-droplet{--fa:"\f043";}
+.fa-earth-americas{--fa:"\f57d";}
+.fa-envelope{--fa:"\f0e0";}
+.fa-facebook{--fa:"\f09a";}
+.fa-ghost{--fa:"\f6e2";}
+.fa-globe{--fa:"\f0ac";}
+.fa-hand-holding-heart{--fa:"\f4be";}
+.fa-heart{--fa:"\f004";}
+.fa-house-chimney-medical{--fa:"\f7f2";}
+.fa-id-card{--fa:"\f2c2";}
+.fa-image{--fa:"\f03e";}
+.fa-instagram{--fa:"\f16d";}
+.fa-link{--fa:"\f0c1";}
+.fa-location-dot{--fa:"\f3c5";}
+.fa-magnifying-glass{--fa:"\f002";}
+.fa-mars{--fa:"\f222";}
+.fa-moon{--fa:"\f186";}
+.fa-paper-plane{--fa:"\f1d8";}
+.fa-rotate-left{--fa:"\f2ea";}
+.fa-ruler{--fa:"\f545";}
+.fa-share-nodes{--fa:"\f1e0";}
+.fa-shield-cat{--fa:"\e572";}
+.fa-sliders{--fa:"\f1de";}
+.fa-table-cells-large{--fa:"\f009";}
+.fa-telegram{--fa:"\f2c6";}
+.fa-temperature-high{--fa:"\f769";}
+.fa-truck-fast{--fa:"\f48b";}
+.fa-user-doctor{--fa:"\f0f0";}
+.fa-venus{--fa:"\f221";}
+.fa-whatsapp{--fa:"\f232";}
