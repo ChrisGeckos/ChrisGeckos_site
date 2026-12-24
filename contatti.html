@@ -25,7 +25,7 @@
     <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <link rel="stylesheet" href="style.css?v=10">
+    <link rel="stylesheet" href="style.css?v=15">
     <link rel="stylesheet" href="tailwind.css?v=10">
 </head>
 <body class="flex flex-col min-h-screen">
@@ -341,6 +341,16 @@
                             <textarea id="input-messaggio" rows="4" required placeholder="Scrivi qui il tuo messaggio..." data-i18n-ph="ph-message" class="w-full bg-black/60 border border-white/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brandGreen"></textarea>
                         </div>
 
+                        <!-- Presa visione informativa privacy: sempre obbligatoria -->
+                        <div class="flex items-start gap-3">
+                            <input type="checkbox" id="input-privacy" required class="mt-0.5 h-5 w-5 shrink-0 accent-brandGreen cursor-pointer"
+                                   onchange="this.setCustomValidity('')"
+                                   oninvalid="this.setCustomValidity(currentLang === 'it' ? 'Per inviare il messaggio devi confermare di aver letto l\'informativa privacy.' : 'You must confirm that you have read the privacy notice to send the message.')">
+                            <label for="input-privacy" class="text-sm text-gray-300 leading-snug cursor-pointer">
+                                <span data-i18n="privacy-accept">Ho letto l'</span><a href="privacy.html" class="text-brandGreen hover:underline font-semibold" data-i18n="privacy-link">informativa privacy</a>
+                            </label>
+                        </div>
+
                         <input type="text" id="input-honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
                         <div class="flex flex-col sm:flex-row sm:items-center gap-4">
                             <!-- Accettazione termini: compare e diventa obbligatoria solo con oggetto "Prenotazione" -->
@@ -373,7 +383,10 @@
                 <img src="logochrisgeckos1.png" alt="ChrisGeckos Footer Logo" class="h-8 w-auto object-contain" onerror="this.src='https://placehold.co/100x35/06150b/22c55e?text=CHRISGECKOS'">
                 <span class="text-xl font-black title-green">CHRIS<span class="title-yellow">GECKOS</span></span>
             </div>
-            <p class="text-xs text-gray-400" data-i18n="footer-copy">© 2018 - 2026 ChrisGeckos. Tutti i diritti riservati. Allevamento Rettili Treviso.</p>
+            <div class="flex flex-col items-center md:items-start gap-1">
+                <p class="text-xs text-gray-400" data-i18n="footer-copy">© 2018 - 2026 ChrisGeckos. Tutti i diritti riservati. Allevamento Rettili Treviso.</p>
+                <a href="privacy.html" class="text-xs text-gray-400 hover:text-brandGreen underline" data-i18n="footer-privacy">Informativa privacy</a>
+            </div>
             
             <!-- Collegamenti Social Inferiori -->
             <div class="flex items-center gap-4 text-xl">
@@ -389,6 +402,6 @@
         <span id="toast-message" class="text-sm font-semibold"></span>
     </div>
 
-    <script src="script.js?v=15"></script>
+    <script src="script.js?v=18"></script>
 </body>
 </html>

@@ -25,7 +25,7 @@
     <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <link rel="stylesheet" href="style.css?v=10">
+    <link rel="stylesheet" href="style.css?v=15">
     <link rel="stylesheet" href="tailwind.css?v=10">
 </head>
 <body class="flex flex-col min-h-screen">
@@ -84,19 +84,62 @@
         <!-- ================= PAGE: TERMINI DI SERVIZIO ================= -->
         <section id="page-termini" class="page-section active">
             <div class="max-w-4xl mx-auto space-y-6">
-                <div class="flex flex-wrap items-center justify-between gap-3">
-                    <h1 class="text-3xl sm:text-4xl font-black title-yellow" data-i18n="terms-title">Termini di servizio</h1>
-                    <a href="contatti.html" class="inline-block border border-brandGreen text-brandGreen hover:bg-brandGreen hover:text-black font-bold text-sm px-4 py-2 rounded-lg transition-all">
-                        <i class="fa-solid fa-arrow-left mr-2"></i><span data-i18n="terms-back">Torna al modulo</span>
-                    </a>
+                <div class="glass-card rounded-2xl border border-brandGreen/20 p-6 sm:p-10">
+                <article class="doc-content">
+                    <h1 data-i18n="terms-title">Termini di servizio</h1>
+                    <p><em>Al fine di rendere la cessione più fruibile ed evitare l'insorgere di problematiche, la stessa serietà che offriamo... pretendiamo anche di riceverla.</em></p>
+
+                    <h2>Termini e condizioni di prenotazione e cessione</h2>
+                    <p>Acquistando o caparrando un acconto per un nostro animale si conferma di aver letto e accettato i nostri termini di servizio. La violazione di uno o più termini comporterà la risoluzione del contratto di vendita. Le cessioni verranno valutate singolarmente e con diritto di rifiutare la vendita nel caso dovessero mancare i presupposti per una corretta stabulazione, ai fini del benessere animale.</p>
+
+                    <h2>Garanzia di cessione</h2>
+                    <p>Tutti gli animali vengono ceduti solo al raggiungimento della stazza da noi ritenuta ideale, al fine di esser sicuri che l'animale non abbia problematiche di crescita e alimentazione.</p>
+                    <p>Gli animali disponibili, al raggiungimento dei canoni sopra elencati, verranno aggiunti alla sezione <a href="disponibilita.html">Disponibilità</a> di questo sito. Si garantisce che le foto non vengono in alcun modo ritoccate: sono frutto di scatti effettuati con smartphone in condizione di luce naturale. È possibile richiedere di ricevere ulteriori foto o brevi video del soggetto, qualora interessati.</p>
+                    <p>Al momento della cessione si garantisce il buono stato di salute dell'animale. L'allevamento viene mantenuto in maniera ottimale, gli animali nutriti con insetti provenienti da produzioni garantite, alimentati con mangimi appositi, al fine di garantire la massima resa nutrizionale, e si esegue sverminazione periodica di tutti i soggetti presenti. L'allevamento è seguito da un ottimo veterinario esperto di animali esotici.</p>
+
+                    <h2>Prenotazione</h2>
+                    <ol>
+                        <li>Gli animali possono essere prenotati tramite <strong>caparra non rimborsabile quantificata al 30% del valore del soggetto</strong>, tramite bonifico, PayPal, PostePay o via link di pagamento SumUp, e dovrà essere concordata la metodologia di ritiro.</li>
+                        <li>L'animale dal momento della ricezione della caparra verrà considerato bloccato al valore pattuito e <strong>ritirabile entro 30 giorni</strong>, nella maniera concordata (in allevamento, in esposizione o tramite staffetta), salvo diverse tempistiche che dovranno essere pattuite in precedenza.
+                            <ul class="terms-sub">
+                                <li><strong>2.a)</strong> In caso di problematiche di salute insorte o decesso del soggetto nel periodo di pre-cessione, la caparra verrà resa al 100%.</li>
+                                <li><strong>2.b)</strong> Cambi di soggetto dopo la prenotazione non saranno accettati.</li>
+                                <li><strong>2.c)</strong> In caso di rinuncia la caparra verrà persa e l'animale rimesso in cessione.</li>
+                                <li><strong>2.d)</strong> Per il prolungamento del termine imposto di 30 giorni o concordato per il ritiro, verrà richiesto il versamento anticipato del costo di stallo quantificato in <strong>5€/settimana</strong>; in caso di mancate disposizioni l'animale è da considerarsi libero da prenotazione con caparra persa.</li>
+                            </ul>
+                        </li>
+                        <li>Al superamento del termine imposto o concordato, la caparra potrà essere riconvertita entro i 30 giorni successivi.
+                            <ul class="terms-sub">
+                                <li><strong>3.a)</strong> La caparra potrà essere riconvertita in credito, entro i 15 giorni successivi al termine di decadenza, per l'acquisto del medesimo soggetto svincolato dai termini di prenotazione, se disponibile e non necessariamente a prezzo concordato precedentemente.</li>
+                                <li><strong>3.b)</strong> La caparra potrà essere riconvertita in credito, entro i 15 giorni successivi al termine di decadenza, per l'acquisto di un altro soggetto.</li>
+                                <li><strong>3.c)</strong> La caparra, al superamento del termine dei 15 giorni, potrà essere riconvertita in credito al 50% del valore caparrato, per l'acquisto del medesimo soggetto svincolato dai termini di prenotazione, se disponibile e non necessariamente a prezzo concordato precedentemente.</li>
+                                <li><strong>3.d)</strong> La caparra, al superamento del termine dei 15 giorni, potrà essere riconvertita in credito al 50% del valore caparrato, per l'acquisto di un altro soggetto.</li>
+                            </ul>
+                        </li>
+                        <li>Al superamento del termine ultimo di riconversione di <strong>60 giorni dalla data di avvenuta caparra</strong>, in assenza di comunicazioni da parte dell'acquirente o di prolungamenti (vedi 2.d), la caparra è da considerarsi persa e l'animale verrà rimesso disponibile alla cessione.</li>
+                    </ol>
+
+                    <h2>Cessione</h2>
+                    <p>La cessione dell'animale può avvenire solo dopo il saldo del valore concordato. Per il ritiro del soggetto vengono offerte le soluzioni di seguito riportate.</p>
+                    <ul>
+                        <li>Ritiro del soggetto presso la sede dell'allevamento.</li>
+                        <li>Ritiro del soggetto lungo la tratta stradale/autostradale percorsa per andare o rientrare da un determinato evento espositivo (consulta la pagina <a href="fiere.html">Fiere</a>), previo accordo sul punto di ritiro e orario approssimativo; l'orario finale verrà poi confermato durante il tragitto, viene chiesta massima puntualità.</li>
+                        <li>Ritiro del soggetto durante un evento espositivo a cui partecipiamo (consulta la pagina <a href="fiere.html">Fiere</a>), previo accordo.</li>
+                        <li>Staffetta di trasporto, eseguita a mezzo di trasportatori fidati. In questo caso il saldo del soggetto deve essere eseguito prima di affidare l'animale al trasportatore; in mancanza del saldo l'animale non verrà consegnato, si riterrà l'animale disponibile e la caparra persa. Il trasporto va valutato: non sempre è possibile trovare un trasportatore in tempi brevi, solitamente c'è maggior disponibilità durante gli eventi espositivi (consulta la pagina <a href="fiere.html">Fiere</a>).
+                            <ul class="terms-sub">
+                                <li>Il trasporto, essendo fatto da terzi, va retribuito: il costo varia in base al trasportatore incaricato e al numero di esemplari, il compenso verrà comunicato prima della prenotazione dell'animale.</li>
+                                <li>Il costo del trasporto dovrà essere pagato anticipatamente o potrà essere pagato alla consegna, a discrezione del trasportatore incaricato.</li>
+                                <li>Il luogo del ritiro dovrà essere concordato in precedenza con il trasportatore, prima di procedere con la conferma di trasporto; solitamente le consegne vengono effettuate lungo la tratta autostradale.</li>
+                                <li>Dal momento in cui l'animale viene consegnato al trasportatore, non è più sotto la nostra responsabilità.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <p>Per il trattamento dei dati personali consulta l'<a href="privacy.html">informativa privacy</a>.</p>
+                </article>
                 </div>
-                <div class="glass-card rounded-2xl overflow-hidden border border-brandGreen/20">
-                    <iframe id="terms-frame" title="Termini di servizio" class="block w-full h-[70vh] min-h-[420px] bg-white"></iframe>
-                </div>
-                <p class="text-sm text-gray-400">
-                    <span data-i18n="terms-fallback">Se il documento non si vede,</span>
-                    <a id="terms-open-link" href="#" target="_blank" rel="noopener noreferrer" class="text-brandGreen hover:underline font-semibold" data-i18n="terms-open">aprilo in una nuova scheda</a>.
-                </p>
+                <a href="contatti.html" class="inline-block border border-brandGreen text-brandGreen hover:bg-brandGreen hover:text-black font-bold text-sm px-4 py-2 rounded-lg transition-all">
+                    <i class="fa-solid fa-arrow-left mr-2"></i><span data-i18n="terms-back">Torna al modulo</span>
+                </a>
             </div>
         </section>
 
@@ -109,7 +152,10 @@
                 <img src="logochrisgeckos1.png" alt="ChrisGeckos Footer Logo" class="h-8 w-auto object-contain" onerror="this.src='https://placehold.co/100x35/06150b/22c55e?text=CHRISGECKOS'">
                 <span class="text-xl font-black title-green">CHRIS<span class="title-yellow">GECKOS</span></span>
             </div>
-            <p class="text-xs text-gray-400" data-i18n="footer-copy">© 2018 - 2026 ChrisGeckos. Tutti i diritti riservati. Allevamento Rettili Treviso.</p>
+            <div class="flex flex-col items-center md:items-start gap-1">
+                <p class="text-xs text-gray-400" data-i18n="footer-copy">© 2018 - 2026 ChrisGeckos. Tutti i diritti riservati. Allevamento Rettili Treviso.</p>
+                <a href="privacy.html" class="text-xs text-gray-400 hover:text-brandGreen underline" data-i18n="footer-privacy">Informativa privacy</a>
+            </div>
             
             <!-- Collegamenti Social Inferiori -->
             <div class="flex items-center gap-4 text-xl">
@@ -125,6 +171,6 @@
         <span id="toast-message" class="text-sm font-semibold"></span>
     </div>
 
-    <script src="script.js?v=10"></script>
+    <script src="script.js?v=18"></script>
 </body>
 </html>
